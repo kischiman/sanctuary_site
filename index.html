@@ -271,6 +271,15 @@ dialog.profile::backdrop { background: rgba(21, 61, 50, .45); }
 @media (max-width: 760px) { .loc-grid { grid-template-columns: minmax(0, 1fr); } .loc-hero { aspect-ratio: 4 / 3; } }
 .anchors.programme { max-width: 640px; }
 .band[aria-labelledby="emb-h"] { padding-top: 0; }
+.cases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+.case { display: flex; flex-direction: column; height: 100%; background: var(--paper); border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; color: inherit; text-decoration: none; }
+.case img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.case .cbody { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
+.case .ct { font-family: var(--serif); font-size: 18px; color: var(--forest); }
+.case .cl { font-size: 14px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.case:hover .cl { color: var(--glass); }
+@media (max-width: 900px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .cases { grid-template-columns: minmax(0, 1fr); } }
 .projects { align-items: start; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
 .project { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--hair); border-top: 3px solid var(--glass); border-radius: 10px; min-width: 0; overflow: hidden; }
 .project .cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--limestone); }
@@ -434,6 +443,13 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
         <p class="note">residencies over the past year</p>
       </div>
     </div>
+    <ul class="cases" aria-label="Case studies from the five previous residencies">
+      <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-1.jpg" style="object-position:top" alt="Sicily illustration from the first Sanctuary case study" loading="lazy"><span class="cbody"><span class="ct">Sanctuary 1</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
+      <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary-2-m8?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-2.jpg" alt="House and mountain illustration from the second Sanctuary case study" loading="lazy"><span class="cbody"><span class="ct">Sanctuary 2</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
+      <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary-3-report?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-3.jpg" alt="Participants gathered indoors at Sanctuary 3" loading="lazy"><span class="cbody"><span class="ct">Sanctuary 3</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
+      <li><a class="case" href="/reports/sanctuary-4-may.pdf" target="_blank" rel="noopener"><img src="/sanctuary-case-4.jpg" alt="Sanctuary participants hiking in the mountains in Spain" loading="lazy"><span class="cbody"><span class="ct">Sanctuary 4</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
+      <li><a class="case" href="/reports/sanctuary-5-kobe.html" target="_blank" rel="noopener"><img src="/kobe-sunset.jpg" style="object-position:bottom" alt="Kobe skyline across the harbour at sunset" loading="lazy"><span class="cbody"><span class="ct">Sanctuary 5</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
+    </ul>
   </div>
 </section>
 
