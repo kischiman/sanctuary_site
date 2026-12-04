@@ -271,6 +271,13 @@ dialog.profile::backdrop { background: rgba(21, 61, 50, .45); }
 .siteplan { display: block; border-radius: 10px; border: 1px solid var(--hair); overflow: hidden; background: var(--paper); }
 .siteplan img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 @media (max-width: 760px) { .loc-grid { grid-template-columns: minmax(0, 1fr); } .loc-hero { aspect-ratio: 4 / 3; } }
+.anchors.programme { padding-left: 34px; }
+.anchor .here { position: absolute; left: -34px; top: -1px; font-size: 22px; line-height: 1; color: var(--glass); font-weight: 700; }
+.anchor.now .dot { background: var(--glass); border-color: var(--glass); box-shadow: 0 0 0 5px rgba(63, 125, 120, .18); }
+.anchor.now p.what { color: var(--forest); font-weight: 600; }
+.today-gap .dot { width: 14px; height: 14px; margin: 7px 0 0 4px; border-color: var(--glass); background: var(--glass); }
+.today-gap .when-a { margin: 3px 0 0; }
+.tag-today { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--glass); color: var(--paper); letter-spacing: .12em; }
 .anchors.programme { max-width: 640px; }
 .band[aria-labelledby="emb-h"] { padding-top: 0; }
 .cases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
@@ -391,11 +398,11 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
       <p class="body">The schedule is intentionally kept light to provide enough space for personal exploration and serendipity.</p>
     </div>
     <ol class="anchors programme">
-      <li class="anchor"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Fri 4 Dec · 18:00 · Online</p><p class="what">Sanctuary Introduction</p></div></li>
-      <li class="anchor"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Thu 10 Dec · 18:00</p><p class="what">Sanctuary Opening</p></div></li>
-      <li class="anchor"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Fri 18 Dec · 13:00</p><p class="what">Dev&#x27;s Food Forest</p></div></li>
-      <li class="anchor"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Sat 19 Dec · 18:00</p><p class="what">Magic Show @ Joe Lightfoot&#x27;s Party</p></div></li>
-      <li class="anchor"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Thu 24 Dec · 18:00</p><p class="what">Sanctuary Closing Salon</p></div></li>
+      <li class="anchor" data-date="2026-12-04"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Fri 4 Dec · 18:00 · Online</p><p class="what">Sanctuary Introduction</p></div></li>
+      <li class="anchor" data-date="2026-12-10"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Thu 10 Dec · 18:00</p><p class="what">Sanctuary Opening</p></div></li>
+      <li class="anchor" data-date="2026-12-18"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Fri 18 Dec · 13:00</p><p class="what">Dev&#x27;s Food Forest</p></div></li>
+      <li class="anchor" data-date="2026-12-19"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Sat 19 Dec · 18:00</p><p class="what">Magic Show @ Joe Lightfoot&#x27;s Party</p></div></li>
+      <li class="anchor" data-date="2026-12-24"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Thu 24 Dec · 18:00</p><p class="what">Sanctuary Closing Salon</p></div></li>
     </ol>
   </div>
 </section>
@@ -625,11 +632,31 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
     }).join('') + JOIN_CARD;
     list.querySelectorAll('.person').forEach(clickable);
   };
+  // An arrow at today (Chiang Mai time): on today's event, or between the events it falls between.
+  const markToday = (ol) => {
+    if (!ol) return;
+    ol.querySelectorAll('.today-gap').forEach((n) => n.remove());
+    ol.querySelectorAll('.anchor.now').forEach((n) => { n.classList.remove('now'); n.querySelector('.here')?.remove(); });
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
+    const items = [...ol.querySelectorAll('.anchor[data-date]')];
+    if (!items.length || today > items[items.length - 1].dataset.date) return;
+    const arrow = '<span class="here" aria-hidden="true">→</span>';
+    const on = items.filter((li) => li.dataset.date === today);
+    if (on.length) {
+      on.forEach((li) => { li.classList.add('now'); li.insertAdjacentHTML('afterbegin', arrow);
+        li.querySelector('.when-a').insertAdjacentHTML('afterbegin', '<span class="tag-today">Today</span> '); });
+      return;
+    }
+    const next = items.find((li) => li.dataset.date > today);
+    next.insertAdjacentHTML('beforebegin', '<li class="anchor today-gap">' + arrow + '<span class="dot" aria-hidden="true"></span><div><p class="when-a"><span class="tag-today">Today</span> ' +
+      esc(dayLabel(today)) + '</p></div></li>');
+  };
   const renderProgramme = (items) => {
     const ol = $('.anchors.programme');
     if (!ol) return;
-    ol.innerHTML = items.map((e) => '<li class="anchor"><span class="dot" aria-hidden="true"></span><div><p class="when-a">' +
+    ol.innerHTML = items.map((e) => '<li class="anchor" data-date="' + esc(e.date) + '"><span class="dot" aria-hidden="true"></span><div><p class="when-a">' +
       esc([dayLabel(e.date), e.at, e.online && 'Online'].filter(Boolean).join(' · ')) + '</p><p class="what">' + esc(e.title) + '</p></div></li>').join('');
+    markToday(ol);
   };
   const renderEmbedded = (projects) => {
     if (!projects.length) return;
@@ -666,6 +693,7 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
   };
   const loaded = new Promise((r) => (document.readyState === 'complete' ? r() : window.addEventListener('load', r)));
 
+  markToday($('.anchors.programme'));
   const live = fetch(DATA_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   live.then((d) => {
     if (!d) return;
