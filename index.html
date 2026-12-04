@@ -227,6 +227,8 @@ dialog.apply::backdrop { background: rgba(21, 61, 50, .45); }
 .apply .steps { margin: 0; padding: 16px 18px; border-radius: 10px; background: var(--limestone); font-size: 15px; color: var(--ink-soft); }
 .apply .steps ol { margin: 8px 0 0; padding-left: 20px; }
 .apply .btn[disabled] { opacity: .6; cursor: progress; }
+.apply form[hidden], .apply .done-msg[hidden] { display: none; }
+.hero-cta { margin-top: 28px; }
 
 /* cohort: a card opens the person's profile */
 .person[role="button"] { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
@@ -315,6 +317,7 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
       <h1 class="rise" style="--i:1">Sanctuary</h1>
       <p class="when rise" style="--i:1">December 10–25, 2026 · 4seas Mountain View, Chiang Mai, Thailand</p>
       <p class="body rise" style="--i:2">Sanctuary is a 16-day residency in the mountains outside Chiang Mai bringing together a diverse, curated group to recover their health, do deep focused work, and explore a key question: <strong>How might new-civilization ideas and concepts reach people at scale?</strong></p>
+      <p class="hero-cta rise" style="--i:3"><button type="button" class="btn primary" data-apply>Apply to join</button></p>
     </div>
     <figure class="house rise" style="--i:2">
       <img src="/img/house.jpg" alt="The house at 4seas Mountain View: a pale brick gable with tall pointed windows among tropical plants">
@@ -485,7 +488,7 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
     <label class="c"><input type="checkbox" name="commit">Can you commit to the full duration in person, 10.-25. December? (optional)</label>
     <label class="c"><input type="checkbox" name="updates"><span>I want to stay in the loop through the <a href="https://andrejsnotes.substack.com/" target="_blank" rel="noopener">newsletter</a>.</span></label>
     <p class="err" role="alert" id="applyErr"></p>
-    <div class="applyrow"><button type="submit" class="btn primary" id="applyGo">Apply to join</button></div>
+    <div class="applyrow"><button type="submit" class="btn primary" id="applyGo">Apply to join</button><a class="btn ghost" href="https://t.me/+MJNJEoSiqP9jMGFi" target="_blank" rel="noopener">Participate online</a></div>
     <div class="steps"><strong>What happens next</strong><ol><li>Apply to participate</li><li>Qualification call with Andrej</li><li>Get approved and join the cohort</li><li>Travel to Thailand and join us</li></ol></div>
   </form>
   <div class="done-msg" id="applyDone" hidden>
