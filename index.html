@@ -654,7 +654,9 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
   const renderProgramme = (items) => {
     const ol = $('.anchors.programme');
     if (!ol) return;
-    ol.innerHTML = items.map((e) => '<li class="anchor" data-date="' + esc(e.date) + '"><span class="dot" aria-hidden="true"></span><div><p class="when-a">' +
+    const filtered = items.filter((e) => e && e.date && e.date >= '2026-12-01');
+    if (!filtered.length) return;
+    ol.innerHTML = filtered.map((e) => '<li class="anchor" data-date="' + esc(e.date) + '"><span class="dot" aria-hidden="true"></span><div><p class="when-a">' +
       esc([dayLabel(e.date), e.at, e.online && 'Online'].filter(Boolean).join(' · ')) + '</p><p class="what">' + esc(e.title) + '</p></div></li>').join('');
     markToday(ol);
   };
