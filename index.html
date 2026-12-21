@@ -45,9 +45,34 @@ img { max-width: 100%; display: block; }
 a { color: inherit; }
 a:focus-visible { outline: 2px solid var(--glass); outline-offset: 3px; border-radius: 4px; }
 
-.band { padding-block: clamp(64px, 9vw, 120px); }
+.band { padding-block: clamp(56px, 8vw, 108px); scroll-margin-top: 72px; }
 .band.stone { background: var(--limestone); }
 .band.forest { background: var(--forest); color: var(--ivory); }
+
+/* sticky top bar */
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 1200; padding: 10px 16px; border-radius: 999px; background: var(--forest); color: var(--ivory); font-weight: 600; text-decoration: none; }
+.skip-link:focus { left: 16px; outline: 2px solid var(--ivory); outline-offset: 2px; }
+.sitebar { position: sticky; top: 0; z-index: 1100; background: rgba(244, 241, 232, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--hair); }
+.sitebar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding-block: 8px; }
+.sitebar .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: -.02em; text-decoration: none; color: var(--forest); white-space: nowrap; }
+.sitebar .brand svg { flex: none; display: block; }
+.sitebar .links { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+.sitebar .links a { text-decoration: none; white-space: nowrap; }
+.sitebar .links a:hover { color: var(--forest); }
+.sitebar .bar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.sitebar .btn { white-space: nowrap; }
+.btn.sm { padding: 8px 14px; font-size: 14px; }
+.btn.ghost-light { color: var(--ivory); border-color: rgba(244, 241, 232, .32); background: transparent; }
+.btn.ghost-light:hover { background: rgba(244, 241, 232, .1); }
+.forest .btn:focus-visible, .forest a:focus-visible, footer a:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+.filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filterpill { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--hair); background: var(--paper); color: var(--ink-soft); font-family: var(--sans); font-size: 14px; font-weight: 600; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.filterpill:hover { border-color: var(--glass); color: var(--forest); }
+.filterpill:focus-visible { outline: 2px solid var(--glass); outline-offset: 2px; }
+.filterpill[aria-pressed="true"] { background: var(--forest); color: var(--ivory); border-color: var(--forest); }
+.expandrow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.expandrow .hint { font-size: 14px; color: var(--ink-mute); margin: 0; }
+.expandrow .hint a { color: #2E6560; font-weight: 600; text-underline-offset: 3px; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
 .stack { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 48px); }
 
@@ -63,7 +88,7 @@ h3 { font-size: 24px; font-weight: 400; line-height: 1.2; }
 .head { display: flex; flex-direction: column; gap: 16px; }
 
 /* hero */
-.hero { padding-block: clamp(40px, 7vw, 96px) clamp(64px, 8vw, 112px); }
+.hero { padding-block: clamp(40px, 7vw, 96px) clamp(64px, 8vw, 112px); scroll-margin-top: 72px; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
 .hero .copy { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
 .when { font-family: var(--mono); font-size: 14px; letter-spacing: .06em; color: var(--gold-text); margin: 0; }
@@ -119,15 +144,15 @@ h3 { font-size: 24px; font-weight: 400; line-height: 1.2; }
 .done .note { font-size: 15px; line-height: 1.4; color: var(--ink-soft); margin: 0; }
 
 /* cohort */
-.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
-.person { display: flex; flex-direction: column; gap: 10px; padding: 24px 26px; background: var(--paper); border: 1px solid var(--hair); border-radius: 12px; min-width: 0; }
-.person .who { display: flex; align-items: center; gap: 16px; }
-.person .who img { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: var(--paper); border: 1px solid var(--hair); }
-.person .id { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.person h3 { font-size: 23px; }
-.person .role { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
-.person p.line { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.45; }
-.person p.q { margin: 0; color: var(--ink-soft); font-size: 17px; line-height: 1.55; }
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0; margin: 0; list-style: none; }
+.person { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; background: var(--paper); border: 1px solid var(--hair); border-radius: 12px; min-width: 0; }
+.person .who { display: flex; align-items: center; gap: 14px; }
+.person .who img { width: 52px; height: 52px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: var(--paper); border: 1px solid var(--hair); }
+.person .id { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.person h3 { font-size: 20px; }
+.person .role { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); }
+.person p.line { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.person p.q { margin: 0; color: var(--ink-soft); font-size: 16px; line-height: 1.5; }
 .person.mentor-card { border-color: var(--gold); }
 
 /* timeline */
@@ -186,11 +211,12 @@ footer a { color: var(--ivory); }
   .rise { animation: rise .8s cubic-bezier(.22, .61, .36, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 }
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .people { grid-template-columns: minmax(0, 1fr); }
+  .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sitebar .links { display: none; }
 }
 @media (max-width: 760px) {
   .hero .wrap, .why-top, .how, .logistics { grid-template-columns: minmax(0, 1fr); }
@@ -200,14 +226,22 @@ footer a { color: var(--ivory); }
   .fact { grid-template-columns: minmax(0, 1fr); }
   .offer { position: static; }
 }
+@media (max-width: 580px) {
+  .people { grid-template-columns: minmax(0, 1fr); }
+  .sitebar .bar-actions .btn.primary { display: none; }
+}
 @media (max-width: 460px) {
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .grid { gap: 8px; }
   .done .note { font-size: 13px; }
-  .person { padding: 20px; }
+  .person { padding: 16px 18px; }
 }
-.btn { cursor: pointer; font-family: var(--sans); }
+@media (max-width: 400px) {
+  .sitebar .wrap { gap: 8px; padding-left: 16px; padding-right: 16px; }
+  .sitebar .brand { font-size: 19px; gap: 7px; }
+  .sitebar .btn.sm { padding: 7px 11px; font-size: 13px; }
+}
 dialog.apply { width: min(560px, calc(100vw - 32px)); max-height: 90svh; padding: 0; border: 1px solid var(--hair); border-radius: 14px; background: var(--paper); color: var(--forest); box-shadow: 0 24px 64px rgba(21, 61, 50, .25); }
 dialog.apply::backdrop { background: rgba(21, 61, 50, .45); }
 .apply form, .apply .done-msg { display: flex; flex-direction: column; gap: 18px; padding: 28px clamp(20px, 4vw, 32px) 30px; }
@@ -262,7 +296,7 @@ dialog.profile::backdrop { background: rgba(21, 61, 50, .45); }
 .loc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
 .loc-grid figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .loc-grid figcaption { font-size: 15px; color: var(--ink-mute); }
-#locmap { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; border: 1px solid var(--hair); background: var(--limestone); z-index: 0; }
+#locmap { position: relative; isolation: isolate; width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; border: 1px solid var(--hair); background: var(--limestone); z-index: 0; }
 #locmap .leaflet-tile-pane { filter: saturate(.6) brightness(1.04) contrast(.94); }
 .leaflet-container { font-family: var(--sans); }
 .leaflet-popup-content { font-size: 14px; line-height: 1.45; margin: 12px 16px; }
@@ -281,13 +315,20 @@ dialog.profile::backdrop { background: rgba(21, 61, 50, .45); }
 .anchors.programme { max-width: 640px; }
 .band[aria-labelledby="emb-h"] { padding-top: 0; }
 .cases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
-.case { display: flex; flex-direction: column; height: 100%; background: var(--paper); border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; color: inherit; text-decoration: none; }
+.case { display: flex; flex-direction: column; height: 100%; background: var(--paper); border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.case:hover { border-color: var(--glass); box-shadow: 0 12px 26px -22px rgba(21, 61, 50, .45); }
 .case img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.case .cbody { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
-.case .ct { font-family: var(--serif); font-size: 18px; color: var(--forest); }
-.case .cl { font-size: 14px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.case .cbody { display: flex; flex-direction: column; gap: 5px; flex: 1; padding: 14px 16px 16px; }
+.case .cmeta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); }
+.case .ct { font-family: var(--serif); font-size: 18px; line-height: 1.2; color: var(--forest); }
+.case .csum { font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
+.case .cl { margin-top: auto; padding-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
 .case:hover .cl { color: var(--glass); }
-@media (max-width: 900px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.edition-pill { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--hair); background: var(--paper); font-family: var(--mono); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: var(--forest); margin: 0 0 14px; }
+.edition-pill .ed-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--glass); }
+footer .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+@media (max-width: 1040px) { .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 460px) { .cases { grid-template-columns: minmax(0, 1fr); } }
 .projects { align-items: start; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
 .project { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--hair); border-top: 3px solid var(--glass); border-radius: 10px; min-width: 0; overflow: hidden; }
@@ -314,17 +355,39 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <script src="https://cdn.usefathom.com/script.js" data-site="MAMNYPNV" defer=""></script>
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2301415513978258');fbq('track','PageView');</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="hero">
+<nav class="sitebar" aria-label="Primary">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg width="24" height="22" viewBox="-6 -3 52 47" fill="none" aria-hidden="true"><path d="M0 39V20a20 20 0 0 1 40 0v19M7 39V20a13 13 0 0 1 26 0v19M14 39V20a6 6 0 0 1 12 0v19M-4 40h48" stroke="#A74825" stroke-width="3" stroke-linecap="round"/></svg>Sanctuary</a>
+    <div class="links">
+      <a href="#cohort">Cohort</a>
+      <a href="#programme">Programme</a>
+      <a href="#location">Location</a>
+      <a href="#editions">Editions</a>
+      <a href="#logistics">House rules &amp; cost</a>
+    </div>
+    <div class="bar-actions">
+      <a class="btn ghost sm" href="https://chiangmai.thesanctuary.to/app/">Resident sign-in →</a>
+      <button type="button" class="btn primary sm" data-apply>Apply</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
   <div class="wrap">
     <div class="copy">
+      <p class="edition-pill rise" style="--i:0"><span class="ed-dot" aria-hidden="true"></span>Edition 06 · Current residency</p>
       <h1 class="rise" style="--i:1">Sanctuary</h1>
       <p class="when rise" style="--i:1">December 10–25, 2026 · 4seas Mountain View, Chiang Mai, Thailand</p>
       <p class="body rise" style="--i:2">Sanctuary is a 16-day residency in the mountains outside Chiang Mai bringing together a diverse, curated group to recover their health, do deep focused work, and explore a key question: <strong>How might new-civilization ideas and concepts reach people at scale?</strong></p>
-      <p class="hero-cta rise" style="--i:3"><button type="button" class="btn primary" data-apply>Apply to join</button></p>
+      <div class="hero-cta applyrow rise" style="--i:3">
+        <button type="button" class="btn primary" data-apply>Apply to join</button>
+        <a class="btn ghost" href="https://chiangmai.thesanctuary.to/app/">Resident sign-in →</a>
+      </div>
     </div>
     <figure class="house rise" style="--i:2">
       <img src="/img/house.jpg" alt="The house at 4seas Mountain View: a pale brick gable with tall pointed windows among tropical plants">
@@ -359,13 +422,14 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
   </div>
 </section>
 
-<section class="band" aria-labelledby="cohort-h">
+<section class="band" id="cohort" aria-labelledby="cohort-h">
   <div class="wrap stack">
     <div class="head">
       <p class="eyebrow">16 days</p>
       <h2 id="cohort-h">The Cohort &amp; Core Inquiries</h2>
-      <p class="body">This team will take part in the residency. Click on the names to learn more about them.</p>
+      <p class="body">This team will take part in the residency. Click on any person to read their inquiry and project.</p>
     </div>
+    <div class="filterbar" id="cohortFilters" hidden role="group" aria-label="Filter cohort by attendance"></div>
     <ul class="people">
       <li tabindex="0" role="button" aria-haspopup="dialog" class="person mentor-card"><div class="who"><img src="/img/p/michel.jpg" alt="" width="64" height="64"><div class="id"><h3>Michel Bauwens</h3><span class="role">Intellectual Anchor</span><p class="line">Deep Dives and Seminars</p></div></div></li>
       <li tabindex="0" role="button" aria-haspopup="dialog" class="person"><div class="who"><img src="/img/p/alex.svg" alt="" width="64" height="64"><div class="id"><h3>Alex</h3><p class="line">Accelerated learning framework</p></div></div></li>
@@ -376,6 +440,7 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
       <li tabindex="0" role="button" aria-haspopup="dialog" class="person"><div class="who"><img src="/img/p/kyle.svg" alt="" width="64" height="64"><div class="id"><h3>Kyle MacLean Smith</h3><p class="line">Agent-based Founder Support System</p></div></div></li>
       <li class="joincard"><button type="button" class="join" data-apply><span class="plus" aria-hidden="true">+</span><span class="jt">Join the cohort</span><span class="js">Apply for a spot · reply within 24 hours</span></button></li>
     </ul>
+    <div class="expandrow" id="cohortExpand" hidden></div>
   </div>
 </section>
 
@@ -390,12 +455,12 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
   </div>
 </section>
 
-<section class="band stone" aria-labelledby="prog-h">
+<section class="band stone" id="programme" aria-labelledby="prog-h">
   <div class="wrap stack">
     <div class="head">
       <p class="eyebrow">Programme</p>
       <h2 id="prog-h">What happens</h2>
-      <p class="body">The schedule is intentionally kept light to provide enough space for personal exploration and serendipity.</p>
+      <p class="body">The schedule is intentionally kept light to leave room for deep work and serendipity. All times in Chiang Mai time.</p>
     </div>
     <ol class="anchors programme">
       <li class="anchor" data-date="2026-12-04"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Fri 4 Dec · 18:00 · Online</p><p class="what">Sanctuary Introduction</p></div></li>
@@ -404,6 +469,9 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
       <li class="anchor" data-date="2026-12-19"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Sat 19 Dec · 18:00</p><p class="what">Magic Show @ Joe Lightfoot&#x27;s Party</p></div></li>
       <li class="anchor" data-date="2026-12-24"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Thu 24 Dec · 18:00</p><p class="what">Sanctuary Closing Salon</p></div></li>
     </ol>
+    <div class="expandrow" id="programmeExpand">
+      <p class="hint">Residents can see live details, suggestions, and session notes in the <a href="https://chiangmai.thesanctuary.to/app/">Resident app →</a></p>
+    </div>
   </div>
 </section>
 
@@ -421,7 +489,7 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
   </div>
 </section>
 
-<section class="band" aria-labelledby="loc-h">
+<section class="band" id="location" aria-labelledby="loc-h">
   <div class="wrap stack">
     <div class="head">
       <p class="eyebrow">Where</p>
@@ -438,8 +506,13 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
   </div>
 </section>
 
-<section class="band stone" aria-label="Photos from previous residencies">
+<section class="band stone" id="editions" aria-labelledby="editions-h">
   <div class="wrap stack">
+    <div class="head">
+      <p class="eyebrow">Past editions</p>
+      <h2 id="editions-h">Five residencies across four regions</h2>
+      <p class="body">Sanctuary moves between houses and cities. Each edition tests the container in a new place and publishes an open report on what worked.</p>
+    </div>
     <div class="grid" aria-label="Photos from the five previous residencies">
       <img src="/img/lights.jpg" alt="Residents on a sofa under fairy lights, with a video call on the big screen" loading="lazy">
       <img src="/img/ethcm-stage.jpg" alt="Talk on designing autonomous city pilots at ETHChiangmai 2026" loading="lazy">
@@ -450,20 +523,20 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
       <img src="/img/tatami.jpg" alt="A resident having breakfast at a low table in a tatami room" loading="lazy">
       <div class="done">
         <p class="big">5</p>
-        <p class="note">residencies over the past year</p>
+        <p class="note">editions completed before Chiang Mai #06</p>
       </div>
     </div>
     <ul class="cases" aria-label="Case studies from the five previous residencies">
-      <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-1.jpg" style="object-position:top" alt="Sicily illustration from the first Sanctuary case study" loading="lazy"><span class="cbody"><span class="ct">Sanctuary 1</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
-      <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary-2-m8?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-2.jpg" alt="House and mountain illustration from the second Sanctuary case study" loading="lazy"><span class="cbody"><span class="ct">Sanctuary 2</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
-      <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary-3-report?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-3.jpg" alt="Participants gathered indoors at Sanctuary 3" loading="lazy"><span class="cbody"><span class="ct">Sanctuary 3</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
-      <li><a class="case" href="/reports/sanctuary-4-may.pdf" target="_blank" rel="noopener"><img src="/img/sanctuary-4.jpg" style="object-position:center 75%" alt="Three residents working on laptops around a kitchen table at Sanctuary 4" loading="lazy"><span class="cbody"><span class="ct">Sanctuary 4</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
-      <li><a class="case" href="/reports/sanctuary-5-kobe.html" target="_blank" rel="noopener"><img src="/kobe-sunset.jpg" style="object-position:bottom" alt="Kobe skyline across the harbour at sunset" loading="lazy"><span class="cbody"><span class="ct">Sanctuary 5</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
+      <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-1.jpg" style="object-position:top" alt="Sicily illustration from the first Sanctuary case study" loading="lazy"><span class="cbody"><span class="cmeta">01 · Summer 2025</span><span class="ct">Noto, Sicily</span><span class="csum">10-day foundational pilot &amp; design sprint.</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
+      <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary-2-m8?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-2.jpg" alt="House and mountain illustration from the second Sanctuary case study" loading="lazy"><span class="cbody"><span class="cmeta">02 · Autumn 2025</span><span class="ct">Chiang Mai, Thailand</span><span class="csum">12 days · 8 builders · social tech &amp; M8.</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
+      <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary-3-report?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-3.jpg" alt="Participants gathered indoors at Sanctuary 3" loading="lazy"><span class="cbody"><span class="cmeta">03 · Jan 2026</span><span class="ct">Chiang Mai, Thailand</span><span class="csum">3 weeks · 5 on-site + 3 remote · 6 projects.</span><span class="cl">Read report <span aria-hidden="true">↗</span></span></span></a></li>
+      <li><a class="case" href="/reports/sanctuary-4-may.pdf" target="_blank" rel="noopener"><img src="/img/sanctuary-4.jpg" style="object-position:center 75%" alt="Three residents working on laptops around a kitchen table at Sanctuary 4" loading="lazy"><span class="cbody"><span class="cmeta">04 · Apr–Jun 2026</span><span class="ct">Málaga, Spain</span><span class="csum">Human Element · 12 builders · farm + online layer.</span><span class="cl">Read May cohort report <span aria-hidden="true">↗</span></span></span></a></li>
+      <li><a class="case" href="/reports/sanctuary-5-kobe.html" target="_blank" rel="noopener"><img src="/kobe-sunset.jpg" style="object-position:bottom" alt="Kobe skyline across the harbour at sunset" loading="lazy"><span class="cbody"><span class="cmeta">05 · Oct 2026</span><span class="ct">Kobe, Japan</span><span class="csum">2 weeks · biotech, intimacy health &amp; human–AI.</span><span class="cl">Read cohort report <span aria-hidden="true">↗</span></span></span></a></li>
     </ul>
   </div>
 </section>
 
-<section class="band forest" aria-labelledby="log-h">
+<section class="band forest" id="logistics" aria-labelledby="log-h">
   <div class="wrap logistics">
     <div class="stack" style="gap:28px">
       <div class="head">
@@ -475,11 +548,25 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
         <div class="fact"><dt>Meals</dt><dd>Handled individually. There is a restaurant directly on-site plus smaller local restaurants within walking distance. No weed, no alcohol, no sugar.</dd></div>
         <div class="fact"><dt>Media &amp; Privacy</dt><dd>Off-the-record by default. While Anna is recording daily documentation, explicit consent is required from everyone involved before anything is published. Residents come primarily for health recovery and deep focus; publishing essays, prototypes, or research notes that emerge from the house is optional.</dd></div>
       </dl>
+      <div class="applyrow" style="padding-top:8px">
+        <button type="button" class="btn light" data-apply>Apply to join</button>
+        <a class="btn ghost-light" href="https://chiangmai.thesanctuary.to/app/">Resident sign-in →</a>
+        <p class="small">Reply within 24 hours.</p>
+      </div>
     </div>
   </div>
 </section>
+</main>
 <footer>
-  <div class="wrap"><div><span>Sanctuary · Chiang Mai</span></div></div>
+  <div class="wrap">
+    <div>
+      <span>Sanctuary · Edition 06 · Chiang Mai</span>
+      <span class="foot-links">
+        <a href="/privacy/">Privacy &amp; data</a>
+        <a href="https://chiangmai.thesanctuary.to/app/">Resident sign-in →</a>
+      </span>
+    </div>
+  </div>
 </footer>
 
 
@@ -570,6 +657,7 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
   const FALLBACK_PINS = [{"name": "4seas Mountain View", "detail": "81 Moo 1 BaanPong HangDong, Chiang Mai 50230, Thailand", "url": "https://maps.app.goo.gl/NibEtTCpgjsfFhPT9", "lat": 18.746938, "lng": 98.890063}, {"name": "4seas Nimman", "detail": "", "url": "", "lat": 18.795938, "lng": 98.966313}];
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const web = (u) => (/^https?:[/][/]/i.test(String(u || '')) ? String(u) : '');
+  const safeImg = (u) => (/^(?:[/](?![/])|https?:[/][/]|data:image[/])/i.test(String(u || '')) ? String(u) : '');
   const $ = (sel) => document.querySelector(sel);
 
   // ---- profiles: each card opens one ----
@@ -584,7 +672,7 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
     const url = web(p.url);
     const link = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(url.replace(/^https?:[/][/]/, '').replace(/[/]$/, '')) + '</a>' : '';
     $('#profileBody').innerHTML =
-      '<div class="hd"><img src="' + esc(p.photo) + '" alt=""><div><h2 id="profile-h">' + esc(p.name) + '</h2>' +
+      '<div class="hd"><img src="' + esc(safeImg(p.photo)) + '" alt=""><div><h2 id="profile-h">' + esc(p.name) + '</h2>' +
       '<p class="line">' + esc([p.title, p.attendance].filter(Boolean).join(' · ')) + '</p></div></div>' +
       (p.summary ? '<p class="persona">' + esc(p.summary) + '</p>' : '') +
       '<div class="rows">' + row('Core inquiry', esc(p.inquiry)) + row('Vision', esc(p.vision)) + row('Project', project) +
@@ -619,25 +707,107 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
   });
 
   // ---- the live version ----
+  const COHORT_PREVIEW_COUNT = 8;
+  const PROGRAMME_UPCOMING_COUNT = 5;
   const dayLabel = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
+  const bangkokToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
+
+  let allPeople = [];
+  let cohortFilter = 'all';
+  let cohortExpanded = false;
+
+  const drawCohort = () => {
+    const filtersEl = $('#cohortFilters');
+    const expandEl = $('#cohortExpand');
+    const activeEl = document.activeElement;
+    const focusedFilter = activeEl && filtersEl && filtersEl.contains(activeEl) ? activeEl.dataset?.cohortFilter : null;
+    const focusedCohortToggle = activeEl && activeEl.id === 'toggleCohortBtn';
+    const inPersonCount = allPeople.filter((p) => p.attendance !== 'Online').length;
+    const onlineCount = allPeople.filter((p) => p.attendance === 'Online').length;
+
+    if (!(inPersonCount > 0 && onlineCount > 0)) {
+      cohortFilter = 'all';
+    }
+
+    if (filtersEl) {
+      if (inPersonCount > 0 && onlineCount > 0) {
+        filtersEl.hidden = false;
+        const opts = [
+          ['all', 'All (' + allPeople.length + ')'],
+          ['irl', 'In person (' + inPersonCount + ')'],
+          ['online', 'Online (' + onlineCount + ')'],
+        ];
+        filtersEl.innerHTML = opts.map(([id, label]) =>
+          '<button type="button" class="filterpill" data-cohort-filter="' + id + '" aria-pressed="' + (cohortFilter === id) + '">' + esc(label) + '</button>'
+        ).join('');
+        if (focusedFilter) {
+          filtersEl.querySelector('[data-cohort-filter="' + focusedFilter + '"]')?.focus();
+        }
+      } else {
+        filtersEl.hidden = true;
+        filtersEl.innerHTML = '';
+      }
+    }
+
+    const filtered = allPeople.filter((p) => {
+      if (cohortFilter === 'irl') return p.attendance !== 'Online';
+      if (cohortFilter === 'online') return p.attendance === 'Online';
+      return true;
+    });
+
+    const visible = cohortExpanded ? filtered : filtered.slice(0, COHORT_PREVIEW_COUNT);
+    list.innerHTML = visible.map((p, idx) =>
+      '<li class="person' + (p.anchor ? ' mentor-card' : '') + '" data-key="' + esc(p.id) + '"><div class="who">' +
+      '<img src="' + esc(safeImg(p.photo)) + '" alt="" width="52" height="52" decoding="async"' + (idx >= COHORT_PREVIEW_COUNT ? ' loading="lazy"' : '') + '><div class="id"><h3>' + esc(p.name) +
+      (p.attendance === 'Online' ? ' <span class="tag-online">Online</span>' : '') + '</h3>' +
+      (p.title ? '<span class="role">' + esc(p.title) + '</span>' : '') +
+      (p.line ? '<p class="line">' + esc(p.line) + '</p>' : '') + '</div></div></li>'
+    ).join('') + JOIN_CARD;
+    list.querySelectorAll('.person').forEach(clickable);
+
+    if (expandEl) {
+      if (filtered.length > COHORT_PREVIEW_COUNT) {
+        expandEl.hidden = false;
+        expandEl.innerHTML = '<button type="button" class="btn ghost sm" id="toggleCohortBtn" aria-expanded="' + cohortExpanded + '">' +
+          (cohortExpanded ? 'Show fewer ↑' : 'Show all ' + filtered.length + ' residents ↓') + '</button>' +
+          '<p class="hint">Showing ' + visible.length + ' of ' + filtered.length + '.</p>';
+        const toggleBtn = $('#toggleCohortBtn');
+        toggleBtn.onclick = () => { cohortExpanded = !cohortExpanded; drawCohort(); };
+        if (focusedCohortToggle) toggleBtn.focus();
+      } else {
+        expandEl.hidden = true;
+        expandEl.innerHTML = '';
+      }
+    }
+  };
+
+  $('#cohortFilters')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cohort-filter]');
+    if (!b) return;
+    cohortFilter = b.dataset.cohortFilter;
+    cohortExpanded = false;
+    drawCohort();
+  });
+
   const renderCohort = (people) => {
     profiles = {};
-    list.innerHTML = people.map((p) => {
+    allPeople = people.map((p) => {
       profiles[p.id] = p;
-      return '<li class="person' + (p.anchor ? ' mentor-card' : '') + '" data-key="' + esc(p.id) + '"><div class="who">' +
-        '<img src="' + esc(p.photo) + '" alt="" width="64" height="64" loading="lazy"><div class="id"><h3>' + esc(p.name) +
-        (p.attendance === 'Online' ? ' <span class="tag-online">Online</span>' : '') + '</h3>' +
-        (p.title ? '<span class="role">' + esc(p.title) + '</span>' : '') +
-        (p.line ? '<p class="line">' + esc(p.line) + '</p>' : '') + '</div></div></li>';
-    }).join('') + JOIN_CARD;
-    list.querySelectorAll('.person').forEach(clickable);
+      return p;
+    });
+    drawCohort();
   };
+
+  // Seed interactive cohort state from static fallback cards too so filter/expand work offline.
+  allPeople = Object.values(profiles).map((p) => ({ ...p, id: p.name, line: p.project, anchor: p.name === 'Michel Bauwens' }));
+  if (allPeople.length) drawCohort();
+
   // An arrow at today (Chiang Mai time): on today's event, or between the events it falls between.
   const markToday = (ol) => {
     if (!ol) return;
     ol.querySelectorAll('.today-gap').forEach((n) => n.remove());
     ol.querySelectorAll('.anchor.now').forEach((n) => { n.classList.remove('now'); n.querySelector('.here')?.remove(); });
-    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
+    const today = bangkokToday();
     const items = [...ol.querySelectorAll('.anchor[data-date]')];
     if (!items.length || today > items[items.length - 1].dataset.date) return;
     const arrow = '<span class="here" aria-hidden="true">→</span>';
@@ -648,17 +818,63 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
       return;
     }
     const next = items.find((li) => li.dataset.date > today);
-    next.insertAdjacentHTML('beforebegin', '<li class="anchor today-gap">' + arrow + '<span class="dot" aria-hidden="true"></span><div><p class="when-a"><span class="tag-today">Today</span> ' +
-      esc(dayLabel(today)) + '</p></div></li>');
+    if (next) {
+      next.insertAdjacentHTML('beforebegin', '<li class="anchor today-gap">' + arrow + '<span class="dot" aria-hidden="true"></span><div><p class="when-a"><span class="tag-today">Today</span> ' +
+        esc(dayLabel(today)) + '</p></div></li>');
+    }
   };
-  const renderProgramme = (items) => {
+
+  let allProgramme = [...document.querySelectorAll('.anchors.programme .anchor[data-date]')].map((li) => {
+    const parts = (li.querySelector('.when-a')?.textContent || '').split(' · ');
+    return {
+      date: li.dataset.date,
+      at: parts[1] && parts[1] !== 'Online' ? parts[1] : '',
+      online: parts.includes('Online'),
+      title: li.querySelector('.what')?.textContent || '',
+    };
+  });
+  let programmeExpanded = false;
+
+  const drawProgramme = () => {
     const ol = $('.anchors.programme');
-    if (!ol) return;
-    const filtered = items.filter((e) => e && e.date && e.date >= '2026-12-01');
-    if (!filtered.length) return;
-    ol.innerHTML = filtered.map((e) => '<li class="anchor" data-date="' + esc(e.date) + '"><span class="dot" aria-hidden="true"></span><div><p class="when-a">' +
+    const expandEl = $('#programmeExpand');
+    if (!ol || !allProgramme.length) return;
+    const focusedProgrammeToggle = document.activeElement?.id === 'toggleProgrammeBtn';
+    const today = bangkokToday();
+    const upcoming = allProgramme.filter((e) => e.date >= today);
+    const earlierCount = allProgramme.length - upcoming.length;
+    const todayCount = upcoming.filter((e) => e.date === today).length;
+    const compactLimit = Math.max(PROGRAMME_UPCOMING_COUNT, todayCount);
+    const compact = upcoming.length ? upcoming.slice(0, compactLimit) : allProgramme.slice(-PROGRAMME_UPCOMING_COUNT);
+    const shown = programmeExpanded ? allProgramme : compact;
+
+    ol.innerHTML = shown.map((e) => '<li class="anchor" data-date="' + esc(e.date) + '"><span class="dot" aria-hidden="true"></span><div><p class="when-a">' +
       esc([dayLabel(e.date), e.at, e.online && 'Online'].filter(Boolean).join(' · ')) + '</p><p class="what">' + esc(e.title) + '</p></div></li>').join('');
     markToday(ol);
+
+    if (expandEl) {
+      const hiddenCount = allProgramme.length - compact.length;
+      const residentNote = '<p class="hint">Residents can see live details, suggestions, and session notes in the <a href="https://chiangmai.thesanctuary.to/app/">Resident app →</a></p>';
+      if (hiddenCount > 0) {
+        const extraNote = earlierCount > 0 && upcoming.length > 0 ? ', including ' + earlierCount + ' earlier' : '';
+        const collapseLabel = earlierCount > 0 && upcoming.length > 0 ? 'Show upcoming only ↑' : 'Show fewer ↑';
+        expandEl.innerHTML = '<button type="button" class="btn ghost sm" id="toggleProgrammeBtn" aria-expanded="' + programmeExpanded + '">' +
+          (programmeExpanded ? collapseLabel : 'Show full schedule (' + allProgramme.length + ' events' + extraNote + ') ↓') +
+          '</button>' + residentNote;
+        const toggleBtn = $('#toggleProgrammeBtn');
+        toggleBtn.onclick = () => { programmeExpanded = !programmeExpanded; drawProgramme(); };
+        if (focusedProgrammeToggle) toggleBtn.focus();
+      } else {
+        expandEl.innerHTML = residentNote;
+      }
+    }
+  };
+
+  const renderProgramme = (items) => {
+    const filtered = items.filter((e) => e && e.date && e.date >= '2026-12-01');
+    if (!filtered.length) return;
+    allProgramme = filtered;
+    drawProgramme();
   };
   const renderEmbedded = (projects) => {
     if (!projects.length) return;
@@ -695,7 +911,7 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
   };
   const loaded = new Promise((r) => (document.readyState === 'complete' ? r() : window.addEventListener('load', r)));
 
-  markToday($('.anchors.programme'));
+  drawProgramme();
   const live = fetch(DATA_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   live.then((d) => {
     if (!d) return;
