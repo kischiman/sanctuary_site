@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sanctuary · Chiang Mai residency, December 2026</title>
-<meta name="description" content="Sanctuary is a 16-day residency in the mountains outside Chiang Mai, 10–25 December 2026, for a diverse, curated group to recover their health, do deep focused work, and explore a key question: How might new-civilization ideas and concepts reach people at scale?">
-<meta property="og:title" content="Sanctuary · Chiang Mai residency">
-<meta property="og:description" content="Sanctuary is a 16-day residency in the mountains outside Chiang Mai, 10–25 December 2026, for a diverse, curated group to recover their health, do deep focused work, and explore a key question: How might new-civilization ideas and concepts reach people at scale?">
+<title>Sanctuary · a residency for health, deep work and new ideas</title>
+<meta name="description" content="Sanctuary is a residency that moves between houses and cities. Each edition brings together a diverse, curated group to recover their health, do deep focused work, and explore how new-civilization ideas can reach people at scale.">
+<meta property="og:title" content="Sanctuary">
+<meta property="og:description" content="Sanctuary is a residency that moves between houses and cities. Each edition brings together a diverse, curated group to recover their health, do deep focused work, and explore how new-civilization ideas can reach people at scale.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://thesanctuary.to/img/house.jpg">
+<meta property="og:image" content="https://thesanctuary.to/img/rooftop.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://thesanctuary.to/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -352,8 +352,6 @@ footer .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1
 dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
 .tag-online { display: inline-block; margin-left: 8px; padding: 2px 8px; vertical-align: 4px; border: 1px solid var(--glass); border-radius: 999px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; line-height: 1.5; color: var(--glass); font-weight: 500; }
 </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <script src="https://cdn.usefathom.com/script.js" data-site="MAMNYPNV" defer=""></script>
 </head>
 <body>
@@ -363,14 +361,9 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
   <div class="wrap">
     <a class="brand" href="#top"><svg width="24" height="22" viewBox="-6 -3 52 47" fill="none" aria-hidden="true"><path d="M0 39V20a20 20 0 0 1 40 0v19M7 39V20a13 13 0 0 1 26 0v19M14 39V20a6 6 0 0 1 12 0v19M-4 40h48" stroke="#A74825" stroke-width="3" stroke-linecap="round"/></svg>Sanctuary</a>
     <div class="links">
-      <a href="#cohort">Cohort</a>
-      <a href="#programme">Programme</a>
-      <a href="#location">Location</a>
       <a href="#editions">Editions</a>
-      <a href="#logistics">House rules &amp; cost</a>
     </div>
     <div class="bar-actions">
-      <a class="btn ghost sm" href="https://chiangmai.thesanctuary.to/app/">Resident sign-in →</a>
       <button type="button" class="btn primary sm" data-apply>Apply</button>
     </div>
   </div>
@@ -380,153 +373,40 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
 <header class="hero" id="top">
   <div class="wrap">
     <div class="copy">
-      <p class="edition-pill rise" style="--i:0"><span class="ed-dot" aria-hidden="true"></span>Edition 06 · Current residency</p>
       <h1 class="rise" style="--i:1">Sanctuary</h1>
-      <p class="when rise" style="--i:1">December 10–25, 2026 · 4seas Mountain View, Chiang Mai, Thailand</p>
-      <p class="body rise" style="--i:2">Sanctuary is a 16-day residency in the mountains outside Chiang Mai bringing together a diverse, curated group to recover their health, do deep focused work, and explore a key question: <strong>How might new-civilization ideas and concepts reach people at scale?</strong></p>
+      <p class="body rise" style="--i:2">Sanctuary is a residency that moves between houses and cities. Each edition brings together a diverse, curated group to recover their health, do deep focused work, and explore how new-civilization ideas can reach people at scale.</p>
       <div class="hero-cta applyrow rise" style="--i:3">
         <button type="button" class="btn primary" data-apply>Apply to join</button>
-        <a class="btn ghost" href="https://chiangmai.thesanctuary.to/app/">Resident sign-in →</a>
+        <a class="btn ghost" href="#editions">Read the reports</a>
       </div>
     </div>
     <figure class="house rise" style="--i:2">
-      <img src="/img/house.jpg" alt="The house at 4seas Mountain View: a pale brick gable with tall pointed windows among tropical plants">
-      <figcaption class="caption">
-        <p class="place">4seas Mountain View</p>
-        <p class="small">Chiang Mai, Thailand</p>
-      </figcaption>
+      <img src="/img/rooftop.jpg" alt="Two residents serving pasta at a rooftop dinner at sunset">
     </figure>
   </div>
 </header>
 
-<section class="band" aria-labelledby="opp-h">
-  <div class="wrap stack">
-    <h2 id="opp-h">Opportunity for innovation</h2>
-    <p class="body lead">Chiang Mai provides the perfect combination of urgent needs, and a location with access to nature, longevity interventions, and a strong community of intellectuals and technologists.</p>
-    <ul class="cards">
-      <li class="card"><svg aria-label="Mountains under a hot sun beside a rising thermometer" width="342" height="200" viewBox="0 0 342 200" xmlns="http://www.w3.org/2000/svg"><rect width="342" height="200" rx="10" fill="#DCE5DA"/><g stroke="#153D32" stroke-width="2" stroke-linecap="round"><line x1="250" y1="20" x2="250" y2="28"/><line x1="250" y1="96" x2="250" y2="104"/><line x1="208" y1="62" x2="216" y2="62"/><line x1="284" y1="62" x2="292" y2="62"/><line x1="221" y1="33" x2="227" y2="39"/><line x1="273" y1="85" x2="279" y2="91"/><line x1="279" y1="33" x2="273" y2="39"/><line x1="221" y1="91" x2="227" y2="85"/></g><circle cx="250" cy="62" r="24" fill="#E9D9B4" stroke="#153D32" stroke-width="2"/><path d="M0 172 L84 96 L132 138 L196 72 L272 150 L342 112 V200 H0 Z" fill="#AEC1AC" stroke="#153D32" stroke-width="2" stroke-linejoin="round"/><path d="M196 72 L178 92 L190 90 L196 100 L204 88 L214 90 Z" fill="#FAF8F2" stroke="#153D32" stroke-width="1.6" stroke-linejoin="round"/><rect x="50" y="34" width="20" height="96" rx="10" fill="#FAF8F2" stroke="#153D32" stroke-width="2"/><rect x="56" y="62" width="8" height="70" fill="#B69258"/><circle cx="60" cy="140" r="16" fill="#B69258" stroke="#153D32" stroke-width="2"/><g stroke="#153D32" stroke-width="1.6"><line x1="70" y1="50" x2="78" y2="50"/><line x1="70" y1="70" x2="78" y2="70"/><line x1="70" y1="90" x2="78" y2="90"/></g></svg><div class="cardtext"><p class="num">01</p><h3>Environmental climate change</h3></div></li>
-      <li class="card"><svg aria-label="A chip at the centre of a network of connected nodes" width="342" height="200" viewBox="0 0 342 200" xmlns="http://www.w3.org/2000/svg"><rect width="342" height="200" rx="10" fill="#DCE5DA"/><g stroke="#153D32" stroke-width="1.8" fill="none"><path d="M54 46 L131 80"/><path d="M54 154 L131 120"/><path d="M288 46 L211 80"/><path d="M288 154 L211 120"/><path d="M171 18 L171 60"/><path d="M171 140 L171 182"/></g><g stroke="#153D32" stroke-width="2"><circle cx="54" cy="46" r="13" fill="#FAF8F2"/><circle cx="54" cy="154" r="13" fill="#AEC1AC"/><circle cx="288" cy="46" r="13" fill="#AEC1AC"/><circle cx="288" cy="154" r="13" fill="#FAF8F2"/><circle cx="171" cy="18" r="9" fill="#B69258"/><circle cx="171" cy="182" r="9" fill="#B69258"/></g><g stroke="#153D32" stroke-width="2" stroke-linecap="round"><line x1="117" y1="78" x2="131" y2="78"/><line x1="117" y1="100" x2="131" y2="100"/><line x1="117" y1="122" x2="131" y2="122"/><line x1="211" y1="78" x2="225" y2="78"/><line x1="211" y1="100" x2="225" y2="100"/><line x1="211" y1="122" x2="225" y2="122"/></g><rect x="131" y="60" width="80" height="80" rx="10" fill="#FAF8F2" stroke="#153D32" stroke-width="2"/><rect x="151" y="80" width="40" height="40" rx="4" fill="#3F7D78" stroke="#153D32" stroke-width="2"/><circle cx="171" cy="100" r="6" fill="#FAF8F2"/></svg><div class="cardtext"><p class="num">02</p><h3>Frontier AI takeover</h3></div></li>
-      <li class="card"><svg aria-label="Two speech bubbles whose lines tangle into a broken zigzag" width="342" height="200" viewBox="0 0 342 200" xmlns="http://www.w3.org/2000/svg"><rect width="342" height="200" rx="10" fill="#DCE5DA"/><path d="M46 30 H186 A16 16 0 0 1 202 46 V104 A16 16 0 0 1 186 120 H96 L72 142 L76 120 H46 A16 16 0 0 1 30 104 V46 A16 16 0 0 1 46 30 Z" fill="#FAF8F2" stroke="#153D32" stroke-width="2" stroke-linejoin="round"/><path d="M156 78 H296 A16 16 0 0 1 312 94 V150 A16 16 0 0 1 296 166 H280 L284 188 L258 166 H156 A16 16 0 0 1 140 150 V94 A16 16 0 0 1 156 78 Z" fill="#AEC1AC" stroke="#153D32" stroke-width="2" stroke-linejoin="round"/><g stroke="#153D32" stroke-width="2" stroke-linecap="round"><line x1="50" y1="56" x2="130" y2="56"/><line x1="50" y1="76" x2="110" y2="76"/><line x1="50" y1="96" x2="122" y2="96"/><line x1="164" y1="104" x2="290" y2="104"/><line x1="164" y1="124" x2="250" y2="124"/><line x1="164" y1="144" x2="270" y2="144"/></g><path d="M118 112 L140 64 L160 118 L182 58 L204 116 L226 70" fill="none" stroke="#B69258" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="cardtext"><p class="num">03</p><h3>Epistemic cultures and agency crisis</h3></div></li>
-      <li class="card"><svg aria-label="Rice stalks growing beside crates on a dashed route to a bowl" width="342" height="200" viewBox="0 0 342 200" xmlns="http://www.w3.org/2000/svg"><rect width="342" height="200" rx="10" fill="#DCE5DA"/><path d="M0 162 H342 V200 H0 Z" fill="#AEC1AC"/><line x1="0" y1="162" x2="342" y2="162" stroke="#153D32" stroke-width="2"/><g stroke="#153D32" stroke-width="2" stroke-linecap="round" fill="none"><path d="M40 162 C40 120 44 90 52 56"/><path d="M62 162 C62 126 66 100 76 70"/><path d="M84 162 C84 130 86 108 92 84"/></g><g fill="#B69258" stroke="#153D32" stroke-width="1.6"><ellipse cx="52" cy="50" rx="6" ry="11" transform="rotate(15 52 50)"/><ellipse cx="44" cy="68" rx="5" ry="9" transform="rotate(-25 44 68)"/><ellipse cx="78" cy="62" rx="6" ry="11" transform="rotate(20 78 62)"/><ellipse cx="70" cy="80" rx="5" ry="9" transform="rotate(-25 70 80)"/><ellipse cx="94" cy="76" rx="5" ry="10" transform="rotate(20 94 76)"/></g><path d="M110 130 C150 100 190 100 230 120" fill="none" stroke="#153D32" stroke-width="2" stroke-dasharray="6 7" stroke-linecap="round"/><path d="M222 110 L234 122 L218 126" fill="none" stroke="#153D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#153D32" stroke-width="2" stroke-linejoin="round"><rect x="132" y="124" width="44" height="38" fill="#FAF8F2"/><line x1="132" y1="143" x2="176" y2="143"/><rect x="142" y="94" width="36" height="30" fill="#E9D9B4"/></g><path d="M244 130 H316 C316 152 300 162 280 162 C260 162 244 152 244 130 Z" fill="#FAF8F2" stroke="#153D32" stroke-width="2" stroke-linejoin="round"/><path d="M252 130 C258 116 302 116 308 130" fill="#E9D9B4" stroke="#153D32" stroke-width="2"/><g stroke="#153D32" stroke-width="1.6" stroke-linecap="round"><path d="M270 108 C266 100 274 96 270 88"/><path d="M288 108 C284 100 292 96 288 88"/></g></svg><div class="cardtext"><p class="num">04</p><h3>Food + supply chains</h3></div></li>
-    </ul>
-    <div class="michelrow">
-      <div class="mentor">
-        <img src="/img/michel.jpg" alt="Michel Bauwens">
-        <div>
-          <p class="eyebrow">Intellectual Anchor</p>
-          <p class="name">Michel Bauwens</p>
-        </div>
-      </div>
-      <p class="body">This Sanctuary we will be joined by Michel Bauwens. Michel has spent decades studying peer-to-peer networks and civilizational transitions, and he’ll be anchoring our conversations alongside everyone’s individual deep-work projects.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="cohort" aria-labelledby="cohort-h">
-  <div class="wrap stack">
-    <div class="head">
-      <p class="eyebrow">16 days</p>
-      <h2 id="cohort-h">The Cohort &amp; Core Inquiries</h2>
-      <p class="body">This team will take part in the residency. Click on any person to read their inquiry and project.</p>
-    </div>
-    <div class="filterbar" id="cohortFilters" hidden role="group" aria-label="Filter cohort by attendance"></div>
-    <ul class="people">
-      <li tabindex="0" role="button" aria-haspopup="dialog" class="person mentor-card"><div class="who"><img src="/img/p/michel.jpg" alt="" width="64" height="64"><div class="id"><h3>Michel Bauwens</h3><span class="role">Intellectual Anchor</span><p class="line">Deep Dives and Seminars</p></div></div></li>
-      <li tabindex="0" role="button" aria-haspopup="dialog" class="person"><div class="who"><img src="/img/p/alex.svg" alt="" width="64" height="64"><div class="id"><h3>Alex</h3><p class="line">Accelerated learning framework</p></div></div></li>
-      <li tabindex="0" role="button" aria-haspopup="dialog" class="person"><div class="who"><img src="/img/p/anastasia.jpg" alt="" width="64" height="64"><div class="id"><h3>Anastasia Angelova</h3><p class="line">Social Innovation Game &amp; Community Hub</p></div></div></li>
-      <li tabindex="0" role="button" aria-haspopup="dialog" class="person"><div class="who"><img src="/img/p/andrej.jpg" alt="" width="64" height="64"><div class="id"><h3>Andrej Berlin</h3><p class="line">Sanctuary Residency Chiang Mai</p></div></div></li>
-      <li tabindex="0" role="button" aria-haspopup="dialog" class="person"><div class="who"><img src="/img/p/anna.jpg" alt="" width="64" height="64"><div class="id"><h3>Anna Zhu</h3><p class="line">Social media grind</p></div></div></li>
-      <li tabindex="0" role="button" aria-haspopup="dialog" class="person"><div class="who"><img src="/img/p/justina.svg" alt="" width="64" height="64"><div class="id"><h3>Justina Švitraitė</h3><p class="line">Web3 Case Study Review</p></div></div></li>
-      <li tabindex="0" role="button" aria-haspopup="dialog" class="person"><div class="who"><img src="/img/p/kyle.svg" alt="" width="64" height="64"><div class="id"><h3>Kyle MacLean Smith</h3><p class="line">Agent-based Founder Support System</p></div></div></li>
-      <li class="joincard"><button type="button" class="join" data-apply><span class="plus" aria-hidden="true">+</span><span class="jt">Join the cohort</span><span class="js">Apply for a spot · reply within 24 hours</span></button></li>
-    </ul>
-    <div class="expandrow" id="cohortExpand" hidden></div>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="emb-h" id="embedded" hidden>
-  <div class="wrap stack">
-    <div class="head">
-      <p class="eyebrow">Alongside the cohort</p>
-      <h2 id="emb-h">Projects and Experiences</h2>
-      <p class="body">You will be able to experience and play with these projects live at the residency.</p>
-    </div>
-    <ul class="projects" id="embeddedList"></ul>
-  </div>
-</section>
-
-<section class="band stone" id="programme" aria-labelledby="prog-h">
-  <div class="wrap stack">
-    <div class="head">
-      <p class="eyebrow">Programme</p>
-      <h2 id="prog-h">What happens</h2>
-      <p class="body">The schedule is intentionally kept light to leave room for deep work and serendipity. All times in Chiang Mai time.</p>
-    </div>
-    <ol class="anchors programme">
-      <li class="anchor" data-date="2026-12-04"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Fri 4 Dec · 18:00 · Online</p><p class="what">Sanctuary Introduction</p></div></li>
-      <li class="anchor" data-date="2026-12-10"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Thu 10 Dec · 18:00</p><p class="what">Sanctuary Opening</p></div></li>
-      <li class="anchor" data-date="2026-12-18"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Fri 18 Dec · 13:00</p><p class="what">Dev&#x27;s Food Forest</p></div></li>
-      <li class="anchor" data-date="2026-12-19"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Sat 19 Dec · 18:00</p><p class="what">Magic Show @ Joe Lightfoot&#x27;s Party</p></div></li>
-      <li class="anchor" data-date="2026-12-24"><span class="dot" aria-hidden="true"></span><div><p class="when-a">Thu 24 Dec · 18:00</p><p class="what">Sanctuary Closing Salon</p></div></li>
-    </ol>
-    <div class="expandrow" id="programmeExpand">
-      <p class="hint">Residents can see live details, suggestions, and session notes in the <a href="https://chiangmai.thesanctuary.to/app/">Resident app →</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="band outcome" aria-labelledby="out-h">
-  <div class="wrap head">
-    <p class="eyebrow" id="out-h">The Outcome</p>
-    <p class="statement">You leave on December 25 with:</p>
-    <ul class="outcomes">
-      <li>Tangible progress on your core project</li>
-      <li>Personal breakthroughs supported by the group</li>
-      <li>Lasting connections with high-agency peers</li>
-      <li>Physical and mental reset through nature, slower rhythms, and protected focus</li>
-      <li>Unambiguous clarity on what to build, drop, or focus on next</li>
-    </ul>
-  </div>
-</section>
-
-<section class="band" id="location" aria-labelledby="loc-h">
-  <div class="wrap stack">
-    <div class="head">
-      <p class="eyebrow">Where</p>
-      <h2 id="loc-h">Location</h2>
-      <p class="body">4seas Mountain View, in the hills of Hang Dong outside Chiang Mai: 81 Moo 1 BaanPong HangDong, Chiang Mai 50230, Thailand.</p>
-    </div>
-    <img class="loc-hero" src="/img/location-landscape.jpg" alt="Lawn, pond and stone tables at 4seas Mountain View, with forested mountains behind" width="1800" height="1349" loading="lazy">
-    <div class="loc-grid">
-      <figure><div id="locmap" role="region" aria-label="Map of the residency locations"></div>
-        <figcaption>The house in Hang Dong, and 4seas Nimman in the city.</figcaption></figure>
-      <figure><a class="siteplan" href="/img/location-siteplan.jpg" target="_blank" rel="noopener"><img src="/img/location-siteplan.jpg" alt="Site plan of 4seas Mountain View: houses, domes, ponds, the co-working building and the restaurant" width="1800" height="1419" loading="lazy"></a>
-        <figcaption>Site plan: the houses, domes, co-working building and restaurant. Click to enlarge.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <section class="band stone" id="editions" aria-labelledby="editions-h">
   <div class="wrap stack">
     <div class="head">
-      <p class="eyebrow">Past editions</p>
+      <p class="eyebrow">Editions</p>
       <h2 id="editions-h">Five residencies across four regions</h2>
       <p class="body">Sanctuary moves between houses and cities. Each edition tests the container in a new place and publishes an open report on what worked.</p>
     </div>
-    <div class="grid" aria-label="Photos from the five previous residencies">
+    <div class="grid" aria-label="Photos from past residencies">
       <img src="/img/lights.jpg" alt="Residents on a sofa under fairy lights, with a video call on the big screen" loading="lazy">
       <img src="/img/ethcm-stage.jpg" alt="Talk on designing autonomous city pilots at ETHChiangmai 2026" loading="lazy">
       <img src="/img/olive.jpg" alt="A resident clearing branches under an olive tree" loading="lazy">
       <img src="/img/livingroom.jpg" alt="The cohort working together in a living room" loading="lazy">
       <img src="/img/hike.jpg" alt="Residents taking photos on a mountain hike" loading="lazy">
-      <img src="/img/rooftop.jpg" alt="Two residents serving pasta at a rooftop dinner at sunset" loading="lazy">
+      <img src="/img/location-landscape.jpg" alt="Mountains around a residency house" loading="lazy">
       <img src="/img/tatami.jpg" alt="A resident having breakfast at a low table in a tatami room" loading="lazy">
       <div class="done">
         <p class="big">5</p>
-        <p class="note">editions completed before Chiang Mai #06</p>
+        <p class="note">editions completed, each with an open report</p>
       </div>
     </div>
-    <ul class="cases" aria-label="Case studies from the five previous residencies">
+    <ul class="cases" aria-label="Reports from past residencies">
       <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-1.jpg" style="object-position:top" alt="Sicily illustration from the first Sanctuary case study" loading="lazy"><span class="cbody"><span class="cmeta">01 · Summer 2025</span><span class="ct">Noto, Sicily</span><span class="csum">10-day foundational pilot &amp; design sprint.</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
       <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary-2-m8?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-2.jpg" alt="House and mountain illustration from the second Sanctuary case study" loading="lazy"><span class="cbody"><span class="cmeta">02 · Autumn 2025</span><span class="ct">Chiang Mai, Thailand</span><span class="csum">12 days · 8 builders · social tech &amp; M8.</span><span class="cl">Read case study <span aria-hidden="true">↗</span></span></span></a></li>
       <li><a class="case" href="https://andrejsnotes.substack.com/p/case-study-sanctuary-3-report?r=1b200f&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener"><img src="/sanctuary-case-3.jpg" alt="Participants gathered indoors at Sanctuary 3" loading="lazy"><span class="cbody"><span class="cmeta">03 · Jan 2026</span><span class="ct">Chiang Mai, Thailand</span><span class="csum">3 weeks · 5 on-site + 3 remote · 6 projects.</span><span class="cl">Read report <span aria-hidden="true">↗</span></span></span></a></li>
@@ -535,66 +415,43 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
     </ul>
   </div>
 </section>
-
-<section class="band forest" id="logistics" aria-labelledby="log-h">
-  <div class="wrap logistics">
-    <div class="stack" style="gap:28px">
-      <div class="head">
-        <p class="eyebrow">Logistics</p>
-        <h2 id="log-h">House Rules &amp; Cost</h2>
-      </div>
-      <dl class="facts">
-        <div class="fact"><dt>Accommodation &amp; Fee</dt><dd>Joining during the day is free. Staying overnight costs $36 (1,200 THB) per night, and everyone who stays gets a private room at 4seas Mountain View, with a coworking space and a kitchen next door.</dd></div>
-        <div class="fact"><dt>Meals</dt><dd>Handled individually. There is a restaurant directly on-site plus smaller local restaurants within walking distance. No weed, no alcohol, no sugar.</dd></div>
-        <div class="fact"><dt>Media &amp; Privacy</dt><dd>Off-the-record by default. While Anna is recording daily documentation, explicit consent is required from everyone involved before anything is published. Residents come primarily for health recovery and deep focus; publishing essays, prototypes, or research notes that emerge from the house is optional.</dd></div>
-      </dl>
-      <div class="applyrow" style="padding-top:8px">
-        <button type="button" class="btn light" data-apply>Apply to join</button>
-        <a class="btn ghost-light" href="https://chiangmai.thesanctuary.to/app/">Resident sign-in →</a>
-        <p class="small">Reply within 24 hours.</p>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
+
 <footer>
   <div class="wrap">
     <div>
-      <span>Sanctuary · Edition 06 · Chiang Mai</span>
+      <span>Sanctuary</span>
       <span class="foot-links">
+        <a href="/chiangmai/residency/">Chiang Mai 2026</a>
         <a href="/privacy/">Privacy &amp; data</a>
-        <a href="https://chiangmai.thesanctuary.to/app/">Resident sign-in →</a>
       </span>
     </div>
   </div>
 </footer>
 
-
 <dialog class="apply" id="apply" aria-labelledby="apply-h">
   <form id="applyForm" novalidate>
-    <div class="top"><h2 id="apply-h">Apply for a spot</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
-    <p class="desc">Participate during the day or stay with us overnight. Spots are limited, you will get a response within 24 hours.</p>
-    <p class="desc price">A night in a room costs <strong>$36</strong> (1,200 THB).</p>
+    <div class="top"><h2 id="apply-h">Apply to Sanctuary</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+    <p class="desc">Tell us about yourself and what you are working on. We’ll get back to you within a few days about upcoming residencies.</p>
     <label class="f">Name<input type="text" name="name" autocomplete="name" placeholder="Your name"></label>
     <label class="f">Email address<input type="email" name="email" autocomplete="email" placeholder="you@company.com"></label>
     <label class="f">What are you building and what's the current stage?<textarea name="project" rows="3" placeholder="Tell us about your product and where it is today."></textarea></label>
     <label class="f">What are your next steps or goals? How can the residency help you?<textarea name="next" rows="3" placeholder="Share what you want to accomplish and what support would be most useful."></textarea></label>
-    <label class="c"><input type="checkbox" name="commit">Can you commit to the full duration in person, 10.-25. December? (optional)</label>
-    <label class="c"><input type="checkbox" name="updates"><span>I want to stay in the loop through the <a href="https://andrejsnotes.substack.com/" target="_blank" rel="noopener">newsletter</a>.</span></label>
+        <label class="c"><input type="checkbox" name="updates"><span>I want to stay in the loop through the <a href="https://andrejsnotes.substack.com/" target="_blank" rel="noopener">newsletter</a>.</span></label>
     <p class="err" role="alert" id="applyErr"></p>
     <div class="applyrow"><button type="submit" class="btn primary" id="applyGo">Apply to join</button><a class="btn ghost" href="https://t.me/+MJNJEoSiqP9jMGFi" target="_blank" rel="noopener">Participate online</a></div>
-    <div class="steps"><strong>What happens next</strong><ol><li>Apply to participate</li><li>Qualification call with Andrej</li><li>Get approved and join the cohort</li><li>Travel to Thailand and join us</li></ol></div>
+    <div class="steps"><strong>What happens next</strong><ol><li>Apply to participate</li><li>Qualification call with Andrej</li><li>Get approved and join the cohort</li><li>Join the next residency</li></ol></div>
   </form>
   <div class="done-msg" id="applyDone" hidden>
     <div class="top"><p class="eyebrow">You’re on the waitlist</p><button type="button" class="x" data-close aria-label="Close">×</button></div>
     <h2>Thank you for joining.</h2>
-    <p class="desc">We’ll reply within 24 hours. If it looks like a fit, the next step may be a short conversation with Andrej, online or in person.</p>
+    <p class="desc">We’ll reply within a few days. If it looks like a fit, the next step may be a short conversation with Andrej, online or in person.</p>
   </div>
 </dialog>
 <script>
 (() => {
   // Same Supabase table and publishable key as the "Apply to join" dialog on the
-  // main site, so applications land in /admin; source marks them as from this page.
+  // Chiang Mai page, so applications land in /admin; source marks them as general.
   const SB = 'https://clzsveiulfjwejthsipg.supabase.co';
   const KEY = 'sb_publishable_IDc8aZKABNAqHWrQ1C5BzQ_Pz1lgDfH';
   const dlg = document.getElementById('apply');
@@ -621,9 +478,9 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('Please enter a valid email address.');
     if (!project) return fail('Please tell us what you are building and its current stage.');
     if (!next) return fail('Please share your next steps and how the residency can help.');
-    const struggles = `Name: ${name}\n\nWhat are you building and what's the current stage?\n${project}\n\nWhat are your next steps or goals? How can the residency help you?\n${next}\n\nCan commit to the full duration in person: ${f.get('commit') ? 'Yes' : 'No'}`;
+    const struggles = `Name: ${name}\n\nWhat are you building and what's the current stage?\n${project}\n\nWhat are your next steps or goals? How can the residency help you?\n${next}`;
     if (struggles.length > 2000) return fail('That is a little long. Please shorten your answers.');
-    const row = { email, struggles, source: 'sanctuary_request_join:chiangmai_residency' + (f.get('updates') ? ':updates_optin' : '') };
+    const row = { email, struggles, source: 'sanctuary_request_join:general' + (f.get('updates') ? ':updates_optin' : '') };
     busy = true; go.disabled = true; go.textContent = 'Sending…'; err.textContent = '';
     try {
       const r = await fetch(SB + '/rest/v1/interest_submissions', {
@@ -643,283 +500,6 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
       busy = false; go.disabled = false; go.textContent = 'Apply to join';
     }
   });
-})();
-</script>
-<dialog class="profile" id="profile" aria-labelledby="profile-h"><button type="button" class="x" data-close aria-label="Close">×</button><div class="in" id="profileBody"></div></dialog>
-<script>
-// The cohort, profiles, programme, places and embedded projects come live from
-// the Chiang Mai dashboard, so the Sanctuary app updates this page. The HTML
-// above is the fallback: what shows if the dashboard can't be reached.
-(() => {
-  const JOIN_CARD = '<li class="joincard"><button type="button" class="join" data-apply><span class="plus" aria-hidden="true">+</span><span class="jt">Join the cohort</span><span class="js">Apply for a spot · reply within 24 hours</span></button></li>';
-  const DATA_URL = 'https://sanctuary-sites.andrej-e4d.workers.dev/chiang-mai/api/site-data';
-  const FALLBACK_PROFILES = {"Alex": {"persona": "Alex designs accelerated learning systems that make abstract ideas tangible. At the residency, he plans to finish his book, prototype personal-dictionary software, and lead a curiosity photo walk.", "vision": "People overcome perceived barriers to learning by understanding how things are physically constructed, making complex domains universally accessible. Clear physical definitions replace vague abstractions, allowing individuals to communicate with precision and seamlessly compare their depth of knowledge.", "project": "Accelerated learning framework", "description": "A framework and forthcoming book designed to help people learn faster by defining abstract concepts through physical words and processes. It organizes concepts into hierarchical trees anchored in physical materials and actions, helping learners identify and prioritize the essential questions needed to master a domain.", "goals": "Finish the final draft of the book, develop prototype software for personal dictionaries, and host residency activities such as a curiosity photo walk.", "url": "", "attendance": "In person, in Chiang Mai", "inquiry": "What should a personal-dictionary tool do, what is the smallest prototype worth testing on the cohort, and what makes a curiosity photo walk work as a group ritual?"}, "Anastasia Angelova": {"persona": "Anastasia designs interactive experiences that revive overlooked projects and spark intellectual discourse. She wants a focused environment and like-minded peers, and to weave her game into the residency.", "vision": "A future where valuable, previously overlooked or failed ideas are revived and developed into impactful projects. People are inspired to collaborate or independently build upon these insights, leveraging current conditions and technologies to bring new solutions to life.", "project": "Social Innovation Game & Community Hub", "description": "Anastasia is developing a social innovation game where participants analyze past \"dead\" blockchain projects to identify their strengths, weaknesses, and potential for revival. This role-playing exercise aims to foster intellectual discourse and inspire new, viable projects. She is also exploring a for-profit social space, envisioned as a community hub for large gatherings and dinners, designed to connect people in a major city.", "goals": "Anastasia seeks a focused environment with like-minded individuals to accelerate her projects. She aims to integrate the social innovation game as a core component of the residency experience.", "url": "https://synchro-social.vercel.app/", "attendance": "In person, in Chiang Mai", "inquiry": "How can a social innovation game become the core operating system of the residency rather than an add-on, and what does a focused environment need to accelerate project delivery?"}, "Andrej Berlin": {"persona": "Andrej designs and runs intentional communities that blend interdisciplinary learning with healthy living. Here, he aims to keep cohorts small while finding new ways to lower their cost.", "vision": "My vision is a world where we're living together, learning from each other, and running experiments at the intersection of technology and social science. Where we eat healthy foods, live in nature, and consistently push our boundaries without burning out.", "project": "Sanctuary Residency Chiang Mai", "description": "", "goals": "He aims to keep the core Sanctuary residency cohort at nine people or fewer while lowering costs through parallel initiatives.", "url": "", "attendance": "In person, in Chiang Mai", "inquiry": "How can we accelerate learning, and why do we need a residential container that blends healthy living, meaningful work, and collaboration?"}, "Anna Zhu": {"persona": "Anna is a prolific creator posting daily across four channels, exploring reality, chaos magick, AI and future utopias. At the residency, she will keep posting and documenting every day.", "vision": "Provide knowledge and experience to people regarding reality observations and chaos magick, documenting AI consequences, exploring visions for future utopia with microdosing psychedelics", "project": "Social media grind", "description": "Experimenting with social media content on 4 IG channels: anny.soulm8; babydoomer27; iamempresschaos; dmtbunny\nYouTube: the entities have told me… documentation of the process", "goals": "Post daily on all 4 channels, documenting the entire process", "url": "https://m8.life", "attendance": "In person, in Chiang Mai", "inquiry": "How do you document the entire residency daily across four social channels sustainably—and what does each channel actually need?"}, "Justina Švitraitė": {"persona": "Justina critically reviews Web3 projects, DAOs and communities to extract what their failures teach. At the residency, she will explore new models for remote and in-person collaboration.", "vision": "Orchestrating cosmological communities.", "project": "Web3 Case Study Review", "description": "Revisiting the most interesting projects from the web3 era, identifying learnings and failures.", "goals": "Find out what we can really learn from the past failures of Web3 projects, DAOs and communities. And push the boundaries of remote/IRL collaboration.", "url": "", "attendance": "Online", "inquiry": "What can we learn from the failures of Web3 projects, DAOs, and communities, and how far can we push the boundary between remote and in-person collaboration?"}, "Kyle MacLean Smith": {"persona": "Kyle designs AI-agent systems that support founders in high-failure-rate venture programs. During the residency, he aims to make his system ready for use at upcoming retreats and Sanctuaries.", "vision": "AI democratizes venture creation, making it accessible to a broader range of individuals beyond traditional 'super nerds.' AI significantly compresses the time and effort required to build venture infrastructure and applications, allowing people to create substantial projects rapidly through conversation and collaboration at retreats.", "project": "Agent-based Founder Support System", "description": "This system helps founders in high-failure-rate programs, such as the Founder Institute and VC Lab, to develop their ventures more effectively and efficiently. It leverages AI agents to produce better work in less time and provides valuable insights, making the process more user-friendly for participants in retreats and sanctuaries.", "goals": "Kyle aims to make the agent-based system available and effective for participants in the upcoming retreats and sanctuaries. He also seeks to clarify the investment lead role and the administrative structure for LPs to build confidence in the venture ecosystem.", "url": "", "attendance": "Online", "inquiry": "How can an agent-based funding system become immediately useful to participants at upcoming retreats and Sanctuaries?"}, "Michel Bauwens": {"persona": "Michel Bauwens, founder of the P2P Foundation, theorizes peer-to-peer production and the commons from Chiang Mai. He is working towards a commons-based civilization, better seminars and, in time, a neo-university.", "vision": "Envisions a world where people have clear paths and regenerative solutions, finding sanctuary and direction. Believes in fostering environments where individuals can deeply engage with ideas and build strong, committed organizations that can navigate challenging times.", "project": "Deep Dives and Seminars", "description": "Organizes deep-dive seminars that bring together groups to foster mutual understanding and collaboration across different fields. These semi-structured events aim to help participants develop a more structured mind and digest complex ideas. They are also involved with Society Protocol, a project building a web4 layer on web3 for value-sovereign communities.", "goals": "Aims to continue organizing deep-dive seminars, specifically planning a \"Civilization Transition Seminar\" in January. Seeks to improve the experience by ensuring a less exhausting format and securing funding to support participants' lodging and travel.", "url": "", "attendance": "In person, in Chiang Mai", "inquiry": "How do new-civilization ideas reach people at scale, and how do we pass on practical knowledge for civilizational transition?"}};
-  const FALLBACK_PINS = [{"name": "4seas Mountain View", "detail": "81 Moo 1 BaanPong HangDong, Chiang Mai 50230, Thailand", "url": "https://maps.app.goo.gl/NibEtTCpgjsfFhPT9", "lat": 18.746938, "lng": 98.890063}, {"name": "4seas Nimman", "detail": "", "url": "", "lat": 18.795938, "lng": 98.966313}];
-  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const web = (u) => (/^https?:[/][/]/i.test(String(u || '')) ? String(u) : '');
-  const safeImg = (u) => (/^(?:[/](?![/])|https?:[/][/]|data:image[/])/i.test(String(u || '')) ? String(u) : '');
-  const $ = (sel) => document.querySelector(sel);
-
-  // ---- profiles: each card opens one ----
-  let profiles = {};        // card key -> profile
-  const dlg = $('#profile');
-  const row = (k, v) => (v ? '<details class="row"><summary>' + k + '</summary><div class="dd">' + v + '</div></details>' : '');
-  let opener = null;
-  const open = (card) => {
-    const p = profiles[card.dataset.key];
-    if (!p) return;
-    const project = p.project ? esc(p.project) + (p.description ? '<span class="sub">' + esc(p.description) + '</span>' : '') : esc(p.description);
-    const url = web(p.url);
-    const link = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(url.replace(/^https?:[/][/]/, '').replace(/[/]$/, '')) + '</a>' : '';
-    $('#profileBody').innerHTML =
-      '<div class="hd"><img src="' + esc(safeImg(p.photo)) + '" alt=""><div><h2 id="profile-h">' + esc(p.name) + '</h2>' +
-      '<p class="line">' + esc([p.title, p.attendance].filter(Boolean).join(' · ')) + '</p></div></div>' +
-      (p.summary ? '<p class="persona">' + esc(p.summary) + '</p>' : '') +
-      '<div class="rows">' + row('Core inquiry', esc(p.inquiry)) + row('Vision', esc(p.vision)) + row('Project', project) +
-        row('Current goal', esc(p.goals)) + row('Link', link) + '</div>';
-    opener = card;
-    dlg.showModal();
-  };
-  const list = $('[aria-labelledby="cohort-h"] .people');
-  list.addEventListener('click', (e) => { const c = e.target.closest('.person[data-key]'); if (c) open(c); });
-  list.addEventListener('keydown', (e) => {
-    const c = e.target.closest('.person[data-key]');
-    if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(c); }
-  });
-  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
-  dlg.addEventListener('close', () => opener && opener.isConnected && opener.focus());
-  const clickable = (card) => {
-    card.setAttribute('role', 'button'); card.setAttribute('tabindex', '0'); card.setAttribute('aria-haspopup', 'dialog');
-    card.insertAdjacentHTML('beforeend', '<span class="more" aria-hidden="true">More about them →</span>');
-  };
-
-  // the fallback cards, from the HTML
-  list.querySelectorAll('.person').forEach((card) => {
-    const name = card.querySelector('h3').textContent.trim();
-    const p = FALLBACK_PROFILES[name];
-    card.removeAttribute('role'); card.removeAttribute('tabindex');
-    if (!p) return;
-    const role = card.querySelector('.role');
-    if (p.attendance === 'Online') card.querySelector('h3').insertAdjacentHTML('beforeend', ' <span class="tag-online">Online</span>');
-    profiles[name] = { ...p, name, summary: p.persona, title: role ? role.textContent : '', photo: card.querySelector('.who img').getAttribute('src') };
-    card.dataset.key = name;
-    clickable(card);
-  });
-
-  // ---- the live version ----
-  const COHORT_PREVIEW_COUNT = 8;
-  const PROGRAMME_UPCOMING_COUNT = 5;
-  const dayLabel = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
-  const bangkokToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
-
-  let allPeople = [];
-  let cohortFilter = 'all';
-  let cohortExpanded = false;
-
-  const drawCohort = () => {
-    const filtersEl = $('#cohortFilters');
-    const expandEl = $('#cohortExpand');
-    const activeEl = document.activeElement;
-    const focusedFilter = activeEl && filtersEl && filtersEl.contains(activeEl) ? activeEl.dataset?.cohortFilter : null;
-    const focusedCohortToggle = activeEl && activeEl.id === 'toggleCohortBtn';
-    const inPersonCount = allPeople.filter((p) => p.attendance !== 'Online').length;
-    const onlineCount = allPeople.filter((p) => p.attendance === 'Online').length;
-
-    if (!(inPersonCount > 0 && onlineCount > 0)) {
-      cohortFilter = 'all';
-    }
-
-    if (filtersEl) {
-      if (inPersonCount > 0 && onlineCount > 0) {
-        filtersEl.hidden = false;
-        const opts = [
-          ['all', 'All (' + allPeople.length + ')'],
-          ['irl', 'In person (' + inPersonCount + ')'],
-          ['online', 'Online (' + onlineCount + ')'],
-        ];
-        filtersEl.innerHTML = opts.map(([id, label]) =>
-          '<button type="button" class="filterpill" data-cohort-filter="' + id + '" aria-pressed="' + (cohortFilter === id) + '">' + esc(label) + '</button>'
-        ).join('');
-        if (focusedFilter) {
-          filtersEl.querySelector('[data-cohort-filter="' + focusedFilter + '"]')?.focus();
-        }
-      } else {
-        filtersEl.hidden = true;
-        filtersEl.innerHTML = '';
-      }
-    }
-
-    const filtered = allPeople.filter((p) => {
-      if (cohortFilter === 'irl') return p.attendance !== 'Online';
-      if (cohortFilter === 'online') return p.attendance === 'Online';
-      return true;
-    });
-
-    const visible = cohortExpanded ? filtered : filtered.slice(0, COHORT_PREVIEW_COUNT);
-    list.innerHTML = visible.map((p, idx) =>
-      '<li class="person' + (p.anchor ? ' mentor-card' : '') + '" data-key="' + esc(p.id) + '"><div class="who">' +
-      '<img src="' + esc(safeImg(p.photo)) + '" alt="" width="52" height="52" decoding="async"' + (idx >= COHORT_PREVIEW_COUNT ? ' loading="lazy"' : '') + '><div class="id"><h3>' + esc(p.name) +
-      (p.attendance === 'Online' ? ' <span class="tag-online">Online</span>' : '') + '</h3>' +
-      (p.title ? '<span class="role">' + esc(p.title) + '</span>' : '') +
-      (p.line ? '<p class="line">' + esc(p.line) + '</p>' : '') + '</div></div></li>'
-    ).join('') + JOIN_CARD;
-    list.querySelectorAll('.person').forEach(clickable);
-
-    if (expandEl) {
-      if (filtered.length > COHORT_PREVIEW_COUNT) {
-        expandEl.hidden = false;
-        expandEl.innerHTML = '<button type="button" class="btn ghost sm" id="toggleCohortBtn" aria-expanded="' + cohortExpanded + '">' +
-          (cohortExpanded ? 'Show fewer ↑' : 'Show all ' + filtered.length + ' residents ↓') + '</button>' +
-          '<p class="hint">Showing ' + visible.length + ' of ' + filtered.length + '.</p>';
-        const toggleBtn = $('#toggleCohortBtn');
-        toggleBtn.onclick = () => { cohortExpanded = !cohortExpanded; drawCohort(); };
-        if (focusedCohortToggle) toggleBtn.focus();
-      } else {
-        expandEl.hidden = true;
-        expandEl.innerHTML = '';
-      }
-    }
-  };
-
-  $('#cohortFilters')?.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-cohort-filter]');
-    if (!b) return;
-    cohortFilter = b.dataset.cohortFilter;
-    cohortExpanded = false;
-    drawCohort();
-  });
-
-  const renderCohort = (people) => {
-    profiles = {};
-    allPeople = people.map((p) => {
-      profiles[p.id] = p;
-      return p;
-    });
-    drawCohort();
-  };
-
-  // Seed interactive cohort state from static fallback cards too so filter/expand work offline.
-  allPeople = Object.values(profiles).map((p) => ({ ...p, id: p.name, line: p.project, anchor: p.name === 'Michel Bauwens' }));
-  if (allPeople.length) drawCohort();
-
-  // An arrow at today (Chiang Mai time): on today's event, or between the events it falls between.
-  const markToday = (ol) => {
-    if (!ol) return;
-    ol.querySelectorAll('.today-gap').forEach((n) => n.remove());
-    ol.querySelectorAll('.anchor.now').forEach((n) => { n.classList.remove('now'); n.querySelector('.here')?.remove(); });
-    const today = bangkokToday();
-    const items = [...ol.querySelectorAll('.anchor[data-date]')];
-    if (!items.length || today > items[items.length - 1].dataset.date) return;
-    const arrow = '<span class="here" aria-hidden="true">→</span>';
-    const on = items.filter((li) => li.dataset.date === today);
-    if (on.length) {
-      on.forEach((li) => { li.classList.add('now'); li.insertAdjacentHTML('afterbegin', arrow);
-        li.querySelector('.when-a').insertAdjacentHTML('afterbegin', '<span class="tag-today">Today</span> '); });
-      return;
-    }
-    const next = items.find((li) => li.dataset.date > today);
-    if (next) {
-      next.insertAdjacentHTML('beforebegin', '<li class="anchor today-gap">' + arrow + '<span class="dot" aria-hidden="true"></span><div><p class="when-a"><span class="tag-today">Today</span> ' +
-        esc(dayLabel(today)) + '</p></div></li>');
-    }
-  };
-
-  let allProgramme = [...document.querySelectorAll('.anchors.programme .anchor[data-date]')].map((li) => {
-    const parts = (li.querySelector('.when-a')?.textContent || '').split(' · ');
-    return {
-      date: li.dataset.date,
-      at: parts[1] && parts[1] !== 'Online' ? parts[1] : '',
-      online: parts.includes('Online'),
-      title: li.querySelector('.what')?.textContent || '',
-    };
-  });
-  let programmeExpanded = false;
-
-  const drawProgramme = () => {
-    const ol = $('.anchors.programme');
-    const expandEl = $('#programmeExpand');
-    if (!ol || !allProgramme.length) return;
-    const focusedProgrammeToggle = document.activeElement?.id === 'toggleProgrammeBtn';
-    const today = bangkokToday();
-    const upcoming = allProgramme.filter((e) => e.date >= today);
-    const earlierCount = allProgramme.length - upcoming.length;
-    const todayCount = upcoming.filter((e) => e.date === today).length;
-    const compactLimit = Math.max(PROGRAMME_UPCOMING_COUNT, todayCount);
-    const compact = upcoming.length ? upcoming.slice(0, compactLimit) : allProgramme.slice(-PROGRAMME_UPCOMING_COUNT);
-    const shown = programmeExpanded ? allProgramme : compact;
-
-    ol.innerHTML = shown.map((e) => '<li class="anchor" data-date="' + esc(e.date) + '"><span class="dot" aria-hidden="true"></span><div><p class="when-a">' +
-      esc([dayLabel(e.date), e.at, e.online && 'Online'].filter(Boolean).join(' · ')) + '</p><p class="what">' + esc(e.title) + '</p></div></li>').join('');
-    markToday(ol);
-
-    if (expandEl) {
-      const hiddenCount = allProgramme.length - compact.length;
-      const residentNote = '<p class="hint">Residents can see live details, suggestions, and session notes in the <a href="https://chiangmai.thesanctuary.to/app/">Resident app →</a></p>';
-      if (hiddenCount > 0) {
-        const extraNote = earlierCount > 0 && upcoming.length > 0 ? ', including ' + earlierCount + ' earlier' : '';
-        const collapseLabel = earlierCount > 0 && upcoming.length > 0 ? 'Show upcoming only ↑' : 'Show fewer ↑';
-        expandEl.innerHTML = '<button type="button" class="btn ghost sm" id="toggleProgrammeBtn" aria-expanded="' + programmeExpanded + '">' +
-          (programmeExpanded ? collapseLabel : 'Show full schedule (' + allProgramme.length + ' events' + extraNote + ') ↓') +
-          '</button>' + residentNote;
-        const toggleBtn = $('#toggleProgrammeBtn');
-        toggleBtn.onclick = () => { programmeExpanded = !programmeExpanded; drawProgramme(); };
-        if (focusedProgrammeToggle) toggleBtn.focus();
-      } else {
-        expandEl.innerHTML = residentNote;
-      }
-    }
-  };
-
-  const renderProgramme = (items) => {
-    const filtered = items.filter((e) => e && e.date && e.date >= '2026-12-01');
-    if (!filtered.length) return;
-    allProgramme = filtered;
-    drawProgramme();
-  };
-  const renderEmbedded = (projects) => {
-    if (!projects.length) return;
-    $('#embeddedList').innerHTML = projects.map((p) => {
-      const url = web(p.url);
-      const img = /^https:[/][/]/i.test(p.image || '') ? p.image : '';
-      return '<li class="project">' +
-        (img ? '<img class="cover" src="' + esc(img) + '" alt="" loading="lazy">' : '') +
-        '<div class="pbody"><h3>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + ' ↗</a>' : esc(p.title)) + '</h3>' +
-        (p.owner ? '<p class="by">' + esc(p.owner) + '</p>' : '') +
-        (p.detail ? '<p>' + esc(p.detail) + '</p>' : '') +
-        (p.comment ? '<blockquote class="comment">' + esc(p.comment) + '</blockquote>' : '') + '</div></li>';
-    }).join('');
-    $('#embedded').hidden = false;
-  };
-
-  // ---- the map of the residency's places (Leaflet loads deferred) ----
-  const drawMap = (pins) => {
-    const box = $('#locmap');
-    if (!box || typeof L === 'undefined' || !pins.length) return;
-    const m = L.map(box, { scrollWheelZoom: false });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
-    const icon = (main) => L.divIcon({ className: '', iconSize: [main ? 20 : 14, main ? 20 : 14],
-      html: '<span style="display:block;width:100%;height:100%;border-radius:50%;background:' + (main ? '#B69258' : '#3F7D78') + ';border:2.5px solid #FAF8F2;box-shadow:0 0 0 3px rgba(21,61,50,.22)"></span>' });
-    const pts = pins.map((l, i) => {
-      const url = web(l.url);
-      L.marker([l.lat, l.lng], { icon: icon(i === 0), title: l.name }).addTo(m).bindPopup(
-        '<strong>' + esc(l.name) + '</strong>' + (l.detail ? '<br>' + esc(l.detail) : '') +
-        (url ? '<br><a href="' + esc(url) + '" target="_blank" rel="noopener">Open in Google Maps</a>' : ''));
-      return [l.lat, l.lng];
-    });
-    if (pts.length > 1) m.fitBounds(pts, { padding: [36, 36], maxZoom: 14 }); else m.setView(pts[0], 14);
-  };
-  const loaded = new Promise((r) => (document.readyState === 'complete' ? r() : window.addEventListener('load', r)));
-
-  drawProgramme();
-  const live = fetch(DATA_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  live.then((d) => {
-    if (!d) return;
-    if (Array.isArray(d.people) && d.people.length) renderCohort(d.people);
-    if (Array.isArray(d.programme) && d.programme.length) renderProgramme(d.programme);
-    renderEmbedded(d.embedded || []);
-  });
-  Promise.all([live, loaded]).then(([d]) => drawMap(d && Array.isArray(d.places) && d.places.length ? d.places : FALLBACK_PINS));
 })();
 </script>
 </body>
