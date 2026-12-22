@@ -351,6 +351,7 @@ footer .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1
 .join .js { font-size: 14px; color: var(--ink-mute); }
 dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
 .tag-online { display: inline-block; margin-left: 8px; padding: 2px 8px; vertical-align: 4px; border: 1px solid var(--glass); border-radius: 999px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; line-height: 1.5; color: var(--glass); font-weight: 500; }
+.apply .small-note { font-size: 12.5px; margin-top: -4px; }
 </style>
 <script src="https://cdn.usefathom.com/script.js" data-site="MAMNYPNV" defer=""></script>
 </head>
@@ -430,7 +431,9 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
     <label class="f">Email address<input type="email" name="email" autocomplete="email" placeholder="you@company.com"></label>
     <label class="f">What are you building and what's the current stage?<textarea name="project" rows="3" placeholder="Tell us about your product and where it is today."></textarea></label>
     <label class="f">What are your next steps or goals? How can the residency help you?<textarea name="next" rows="3" placeholder="Share what you want to accomplish and what support would be most useful."></textarea></label>
-        <label class="c"><input type="checkbox" name="updates"><span>I want to stay in the loop through the <a href="https://andrejsnotes.substack.com/" target="_blank" rel="noopener">newsletter</a>.</span></label>
+        <label class="f">Links (optional)<input type="text" name="links" autocomplete="url" placeholder="Your website, LinkedIn, GitHub…"></label>
+    <p class="desc small-note">To review applications we may look at public professional information about you, such as your links, work and talks. See <a href="/privacy/">Privacy &amp; data</a>.</p>
+    <label class="c"><input type="checkbox" name="updates"><span>I want to stay in the loop through the <a href="https://andrejsnotes.substack.com/" target="_blank" rel="noopener">newsletter</a>.</span></label>
     <p class="err" role="alert" id="applyErr"></p>
     <div class="applyrow"><button type="submit" class="btn primary" id="applyGo">Apply to join</button><a class="btn ghost" href="https://t.me/+MJNJEoSiqP9jMGFi" target="_blank" rel="noopener">Participate online</a></div>
     <div class="steps"><strong>What happens next</strong><ol><li>Apply to participate</li><li>Qualification call with Andrej</li><li>Get approved and join the cohort</li><li>Join the next residency</li></ol></div>
@@ -467,11 +470,12 @@ dialog.apply .desc.price { margin-top: -6px; color: var(--forest); }
     const email = String(f.get('email') || '').trim();
     const project = String(f.get('project') || '').trim();
     const next = String(f.get('next') || '').trim();
+    const links = String(f.get('links') || '').trim().slice(0, 500);
     if (!name) return fail('Please enter your name.');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('Please enter a valid email address.');
     if (!project) return fail('Please tell us what you are building and its current stage.');
     if (!next) return fail('Please share your next steps and how the residency can help.');
-    const struggles = `Name: ${name}\n\nWhat are you building and what's the current stage?\n${project}\n\nWhat are your next steps or goals? How can the residency help you?\n${next}`;
+    const struggles = `Name: ${name}\n\nWhat are you building and what's the current stage?\n${project}\n\nWhat are your next steps or goals? How can the residency help you?\n${next}${links ? `\n\nLinks: ${links}` : ''}`;
     if (struggles.length > 2000) return fail('That is a little long. Please shorten your answers.');
     const row = { email, struggles, source: 'sanctuary_request_join:general' + (f.get('updates') ? ':updates_optin' : '') };
     busy = true; go.disabled = true; go.textContent = 'Sending…'; err.textContent = '';

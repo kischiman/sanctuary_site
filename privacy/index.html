@@ -178,10 +178,11 @@
 
     <section>
       <h2>1. Residency applications</h2>
-      <p>When you submit the “Apply to join” form, we collect your name, email address, what you are building, your residency goals, whether you can commit to the full duration in person, whether you opted in to the Substack newsletter for future editions, and basic submission source metadata (such as the edition identifier).</p>
+      <p>When you submit the “Apply to join” form, we collect your name, email address, what you are building, your residency goals, whether you can commit to the full duration in person, whether you opted in to the Substack newsletter for future editions, any links you choose to share (such as your website, LinkedIn or GitHub), and basic submission source metadata (such as the edition identifier).</p>
       <ul>
         <li><strong>How it is used:</strong> Read by the Sanctuary host to review cohort fit and reply within 24 hours.</li>
         <li><strong>Where it is stored:</strong> In an encrypted Postgres database (Supabase) restricted to the host via row-level security.</li>
+        <li><strong>Background research:</strong> For applicants we are seriously considering, the host may look at public professional information about you: the links you shared, your work, projects, talks, writing and press. We use an AI assistant (Claude, by Anthropic) to search the public web and summarise what it finds, with sources. We do not look for private matters such as health, family, religion, political views or finances. The summary is only for the host, is deleted after 90 days at the latest and sooner if we don’t move forward, and you can ask to see it or have it deleted at any time (see section 6).</li>
       </ul>
     </section>
 
