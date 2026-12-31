@@ -196,6 +196,19 @@ nav a{flex:none;text-decoration:none;font-size:14px;color:var(--soft)}nav a:hove
 .sh3 p{margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--mutedark)}
 .sh3 .open h3{color:var(--gold)}
 @media (max-width:860px){.sh3{grid-template-columns:1fr}}
+.tl{margin-top:56px}
+.tl h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:26px}
+.tlnote{font-size:14px;color:var(--muted);margin-top:6px}
+#timeline{list-style:none;margin-top:18px;border-left:2px solid var(--line);padding-left:0}
+#timeline li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:10px 0 10px 20px;position:relative}
+#timeline li::before{content:"";position:absolute;left:-6px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--olive)}
+#timeline li.wkstart{margin-top:14px}
+#timeline .dt{font-weight:600;font-size:14.5px;color:var(--ink)}
+#timeline .dt small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+#timeline .ev{display:flex;flex-wrap:wrap;gap:6px}
+#timeline .ev span{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--soft)}
+#timeline .ev span.t{border-color:var(--clay);color:var(--clay)}
+@media (max-width:620px){#timeline li{grid-template-columns:1fr;gap:6px}}
 /* conditions */
 .conds5{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:34px}
 .conds5{align-items:start}
@@ -303,6 +316,11 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
       <div>
         <figure class="shot" style="margin-top:0;max-width:360px"><img src="people/michel-bauwens.jpg" alt="Portrait of Michel Bauwens" loading="lazy"><figcaption>Michel Bauwens, founder of the P2P Foundation.</figcaption></figure>
       </div>
+    </div>
+    <div class="tl">
+      <h3>The two weeks, day by day</h3>
+      <p class="tlnote">From the house calendar. Marked in colour: where the work met an audience.</p>
+      <ol id="timeline"></ol>
     </div>
   </div>
 </section>
@@ -479,6 +497,25 @@ const groups = [
 ];
 const pics = {'Michel Bauwens':'michel-bauwens.jpg','Darren Zal':'darren-zal.svg','Alex':'alex.svg','Justina Švitraitė':'justina-svitraite.svg','Jeff Emmett':'jeff-emmet.svg','Manvi Singh':'manvi-singh.svg','Tisza':'tisza.svg','Daniel Do':'daniel-do.svg','Anna Zhu':'anna-zhu.jpg','Oss':'oss.svg','Joe Lightfoot':'joe-lightfoot.jpg','Anastasia':'anastasia.jpg','Kyle MacLean Smith':'kyle-maclean-smith.svg','Andrej Berlin':'andrej-berlin.jpg'};
 document.getElementById('groups').innerHTML = groups.map(g => `<div><p class="gq">${esc(g.q)}</p><div class="cards">${g.people.map(([n,t,p,d]) => `<div class="card"><div class="who">${pics[n] ? `<img class="pic" src="people/${pics[n]}" alt="" loading="lazy">` : ''}<div><span class="nm">${esc(n)}</span><span class="tag">${esc(t)}</span></div></div><div class="pj">${esc(p)}</div><p>${esc(d)}</p></div>`).join('')}</div></div>`).join('');
+
+const days = [
+  ['11 Dec','Friday · Observe',[['Civilizational transition with Michel Bauwens, seminar I','']]],
+  ['12 Dec','Saturday',[['Civilizational transition with Michel Bauwens, seminar II','']]],
+  ['13 Dec','Sunday',[['Temple hike',''],['The eight forms of capital with Natalie','']]],
+  ['14 Dec','Monday',[['Demos and showcase','t']]],
+  ['15 Dec','Tuesday · Build',[['First morning kick-off','']]],
+  ['16 Dec','Wednesday',[['Workout with Anastasia',''],['4seas longevity field trip and co-working',''],['Partner meditation',''],['Sauna and ice bath at Eudemonia','']]],
+  ['17 Dec','Thursday',[['Brick house building with Natalie',''],['Flash talks: five minutes to geek out','t']]],
+  ['18 Dec','Friday',[["Dev's food forest field trip",'']]],
+  ['19 Dec','Saturday',[['Project deep dives (salon)','t'],['Magic show',''],["Salon and party, Anna's DJ sets",'']]],
+  ['20 Dec','Sunday',[['Second-brain architecture with Darren',''],['Group massage','']]],
+  ['21 Dec','Monday',[['Showcase II','t'],['4seas presentation workgroup',''],['Project deep dives, part 2','t']]],
+  ['22 Dec','Tuesday · Show',[['Sanctuary presentation at 4seas','t'],['Flash talks at the 4seas co-working','t'],['Hot pot at the house','']]],
+  ['23 Dec','Wednesday',[['Morning hike to Wat Bam Pong',''],['Rebuild Lab: social innovation RPG','t'],['UX testing salon','']]],
+  ['24 Dec','Thursday',[['Closing salon with presentations','t']]],
+  ['25 Dec','Friday',[['Feedback session',''],['Christmas dinner','']]]
+];
+document.getElementById('timeline').innerHTML = days.map(([d,w,evs]) => `<li class="${/·/.test(w) && d!=='11 Dec' ? 'wkstart' : ''}"><div class="dt">${esc(d)}<small>${esc(w)}</small></div><div class="ev">${evs.map(([t,c]) => `<span class="${c}">${esc(t)}</span>`).join('')}</div></li>`).join('');
 
 const weeks = [
   { h: 'Observe', d: '10–14 December', items: [
