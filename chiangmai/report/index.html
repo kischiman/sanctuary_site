@@ -467,8 +467,6 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
       </div>
     </div>
 
-    <h3 style="margin-top:72px;font-size:28px">The other projects in the house</h3>
-    <div class="more" id="more"></div>
   </div>
 </section>
 
@@ -573,13 +571,6 @@ const weeks = [
 ];
 document.getElementById('weeks').innerHTML = weeks.map(w => `<div class="wk"><h3>${esc(w.h)}</h3><div class="d">${esc(w.d)}</div><ul>${w.items.map(([t,c]) => `<li class="${c}">${esc(t)}</li>`).join('')}</ul></div>`).join('');
 
-const more = [
-  ['Rebuild Lab','Anastasia','Private database','A social innovation game played on 23 December: teams pick a dead blockchain project, weigh its strengths and failures, and argue for what to revive.'],
-  ['Federation of wikis and small language models','Michel Bauwens','Private database','Wikis and small models built with other developers, connected through seminars that are meant to become a neo-university.'],
-  ['PTDS','Oss','High-agency participants','Health tracking that combines subjective notes with physiological data, to see how lifestyle changes land.'],
-  ['Clearing path for agency','Manvi Singh','High-agency participants','A platform that links people to problems, from local to civilizational, through what they care about and do.']
-];
-document.getElementById('more').innerHTML = more.map(([t,w,l,d]) => `<div class="card"><div class="tag" style="margin:0 0 4px">${esc(l)}</div><div class="nm" style="font-size:20px">${esc(t)}</div><div class="pj">${esc(w)}</div><p>${esc(d)}</p></div>`).join('');
 
 const areas = [
   ['Curation',['Existing network of trusted alumni','Interview-based application process','6–8 people per house','Seamless operations','The same group from start to end, with no short visits','Residents who already protect their health and bring their own AI setup','Two operators: a host inside the house who keeps time and records, and a designer outside who builds and observes','A message people feel: what they would miss, not what we theorise'],'People came through the network. Short visits disrupted trust, so the next group stays fixed from start to end.'],
