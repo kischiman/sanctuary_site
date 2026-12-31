@@ -250,17 +250,8 @@ nav a{flex:none;text-decoration:none;font-size:14px;color:var(--soft)}nav a:hove
 .applinks a::after{content:" ↗";color:var(--clay);font-size:14px}.applinks a.ask::after{content:" →"}
 .applinks a:hover{border-color:var(--clay)}.applinks small{display:block;font-family:Inter,sans-serif;font-size:12.5px;color:var(--muted);margin-top:2px;max-width:340px}
 .applinks a.ask{background:var(--deep);border-color:var(--deep);color:var(--ondark)}.applinks a.ask small{color:var(--mutedark)}
-.askfab{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--deep);color:var(--ondark);border:0;border-radius:999px;padding:12px 18px;font:500 14px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.askfab{text-decoration:none;position:fixed;right:20px;bottom:20px;z-index:50;background:var(--deep);color:var(--ondark);border:0;border-radius:999px;padding:12px 18px;font:500 14px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .askfab:hover{background:var(--clay)}
-#askdlg{margin:auto;width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 48px);border:0;border-radius:10px;padding:28px 30px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
-#askdlg::backdrop{background:rgba(20,17,15,.55)}
-#askdlg h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;margin:6px 0 8px}
-.askx{position:absolute;right:14px;top:10px}.askx button{background:none;border:0;font-size:28px;color:var(--muted);cursor:pointer}
-.asknote{font-size:13px;color:var(--muted);margin-bottom:14px}
-.asksug{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.asksug button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:13px Inter,sans-serif;color:var(--soft);cursor:pointer}.asksug button:hover{border-color:var(--clay);color:var(--ink)}
-#askform{display:flex;gap:8px}#askq{flex:1;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:15px Inter,sans-serif;background:var(--card);color:var(--ink)}
-#askgo{background:var(--clay);color:#fff;border:0;border-radius:6px;padding:0 20px;font:500 15px Inter,sans-serif;cursor:pointer}#askgo:disabled{opacity:.5;cursor:wait}
-#askout{margin-top:16px;font-size:15.5px;line-height:1.55;color:var(--soft)}#askout p{margin-top:8px}#askout .askedq{font-weight:600;color:var(--ink)}#askout.busy{color:var(--muted);font-style:italic}#askout.err{color:var(--clay)}
 @media print{.askfab{display:none}}
 /* conditions */
 .conds5{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:34px}
@@ -625,5 +616,6 @@ document.getElementById('impcount').textContent = fb.length + ' points';
 }
 </script>
 
+<a class="askfab" href="https://sanctuary.darrenzal.xyz/chiang-mai/k#/home" target="_blank" rel="noopener">Ask Sanctuary ↗</a>
 </body>
 </html>
