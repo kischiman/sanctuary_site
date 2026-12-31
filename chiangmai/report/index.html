@@ -245,6 +245,11 @@ nav a{flex:none;text-decoration:none;font-size:14px;color:var(--soft)}nav a:hove
 .imp b{display:block;font-size:15.5px;color:var(--ink)}.imp p{font-size:14.5px;color:var(--soft);line-height:1.45;margin-top:4px}
 .imp small{display:block;font-size:12px;color:var(--muted);margin-top:6px}
 @media (max-width:760px){.imp{grid-template-columns:1fr}}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 10px}
+.apps a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px;color:var(--ink);transition:border-color .2s}
+.apps a:hover{border-color:var(--clay)}.apps a span{display:block;font-family:Fraunces,Georgia,serif;font-size:19px}.apps a span::after{content:" ↗";color:var(--clay);font-size:15px}
+.apps small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+@media (max-width:760px){.apps{grid-template-columns:1fr}}
 /* conditions */
 .conds5{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:34px}
 .conds5{align-items:start}
@@ -411,6 +416,11 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
       <li><b>Private knowledge base.</b> Capture what is learned and structure it into insights people can apply.</li>
       <li><b>Viral distribution.</b> Turn that knowledge into content people want to watch, through storytelling and visual appeal.</li>
     </ol>
+    <div class="apps">
+      <a href="../health-demo/" target="_blank" rel="noopener"><span>Longevity app</span><small>Demo with made-up data</small></a>
+      <a href="https://chiangmai.thesanctuary.to/app/" target="_blank" rel="noopener"><span>House app</span><small>Mobile app for residents, sign-in needed</small></a>
+      <a href="https://sanctuary.darrenzal.xyz/" target="_blank" rel="noopener"><span>Knowledge base</span><small>Darren's knowledge management app</small></a>
+    </div>
 
     <div class="feature">
       <div>
