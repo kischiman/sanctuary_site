@@ -220,6 +220,18 @@ nav a{flex:none;text-decoration:none;font-size:14px;color:var(--soft)}nav a:hove
 .faces li{text-align:center}
 .faces img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--line);display:block;margin:0 auto 8px}
 .faces span{font-size:14px;font-weight:500;color:var(--ink);line-height:1.3;display:block}
+.embed{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:34px;align-items:start}
+@media (max-width:860px){.embed{grid-template-columns:1fr}}
+.vmap{margin:0}.vm{position:relative;border:1px solid var(--line);border-radius:6px;overflow:visible}
+.vm img{display:block;width:100%;height:auto;border-radius:6px}
+.pin{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--olive);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);padding:0;cursor:pointer}
+.pin.home{background:var(--clay);width:20px;height:20px;margin:-10px 0 0 -10px}
+.pin .pl{position:absolute;left:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 12.5px/1.2 Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.88);padding:2px 6px;border-radius:3px}
+.pin.lft .pl{left:auto;right:20px}
+.pin .pd{display:none;position:absolute;left:50%;top:22px;transform:translateX(-50%);width:200px;z-index:4;text-align:left;font:400 13px/1.4 Inter,sans-serif;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.pin.lft .pd{left:auto;right:-6px;transform:none}
+.pin:hover,.pin:focus{z-index:6}.pin:hover .pd,.pin:focus .pd{display:block}
+.vmap figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
 /* conditions */
 .conds5{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:34px}
 .conds5{align-items:start}
@@ -356,9 +368,14 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
     <div class="weeks" id="weeks"></div>
     <div class="legend"><span>Learning, building and moving together</span><span class="t">Where the work met an audience</span></div>
     <div class="trips">
-      <h3>Embedded in Chiang Mai</h3>
-      <p class="prose">Sanctuary only works if it is locally embedded. The group flies in from different countries and turns to the immediate challenges and opportunities of Chiang Mai. Over the two weeks they observe them, build solutions, and show those solutions: first to each other, then to people outside Sanctuary, at 4seas, to strangers who stopped by to see what the group was doing, and to people online.</p>
-      <p class="prose">The field trips are there to anchor the international group in the local ecosystem. They took us out of the house to meet the people already working on the ground, and each one added to our understanding of what Chiang Mai needs locally, and of what it can connect with as a hub of international talent.</p>
+      <div class="embed">
+        <div>
+          <h3>Embedded in Chiang Mai</h3>
+          <p class="prose">Sanctuary only works if it is locally embedded. The group flies in from different countries and turns to the immediate challenges and opportunities of Chiang Mai. Over the two weeks they observe them, build solutions, and show those solutions: first to each other, then to people outside Sanctuary, at 4seas, to strangers who stopped by to see what the group was doing, and to people online.</p>
+          <p class="prose">The field trips are there to anchor the international group in the local ecosystem. They took us out of the house to meet the people already working on the ground, and each one added to our understanding of what Chiang Mai needs locally, and of what it can connect with as a hub of international talent.</p>
+        </div>
+        <figure class="vmap"><div class="vm"><img src="valley-map.jpg" alt="Map of the Chiang Mai valley with the places the group visited" loading="lazy"><button type="button" class="pin home" style="left:22.8%;top:51.37%"><span class="pl">4seas Mountain View</span><span class="pd">Where the house is, 20 minutes from the city centre.</span></button><button type="button" class="pin lft" style="left:84.75%;top:19.54%"><span class="pl">4seas Nimman</span><span class="pd">4seas in the city.</span></button><button type="button" class="pin" style="left:21.38%;top:44.71%"><span class="pl">Dev's food forest</span><span class="pd">Food forest field trip, 18 December.</span></button><button type="button" class="pin" style="left:11.61%;top:92.76%"><span class="pl">Natalie's land</span><span class="pd">Mud-brick building, 13 and 17 December.</span></button><button type="button" class="pin lft" style="left:71.9%;top:5.98%"><span class="pl">Inchala</span><span class="pd">Alternative Thai café and community meeting spot.</span></button><button type="button" class="pin" style="left:46.19%;top:73.09%"><span class="pl">360Art Center</span><span class="pd">Dome films, sound journeys and creative workshops.</span></button></div><figcaption>Places the group lived, worked and visited. Hover over or tap a point. Map © OpenStreetMap contributors.</figcaption></figure>
+      </div>
       <div class="triplist">
         <div><b>Natalie's land</b><span>13 and 17 December</span><p>A session on the eight forms of capital, then building a brick house together in the morning cool.</p></div>
         <div><b>4seas longevity field trip</b><span>16 December</span><p>A day on longevity practice with our hosts, followed by co-working.</p></div>
