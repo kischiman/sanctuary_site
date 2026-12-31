@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Generated sigil for Tisza">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#8FA3A4" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#F2EFE6" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="#F2EFE6"/>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <circle cx="200" cy="200" r="53.6" fill="none" stroke="#8FA3A4"
+             stroke-width="1.5" opacity=".7"
+             stroke-dasharray="36 33"
+             transform="rotate(335 200 200)"/><circle cx="200" cy="200" r="85.7" fill="none" stroke="#8FA3A4"
+             stroke-width="1.8" opacity=".7"
+             stroke-dasharray="27 32"
+             transform="rotate(125 200 200)"/><circle cx="200" cy="200" r="105.7" fill="none" stroke="#8FA3A4"
+             stroke-width="2.4" opacity=".7"
+             stroke-dasharray="35 11"
+             transform="rotate(284 200 200)"/><line x1="200.0" y1="74.4" x2="298.6" y2="121.4"
+             stroke="#294950" stroke-width="1.1" opacity=".5"/><line x1="298.6" y1="121.4" x2="318.5" y2="227.0"
+             stroke="#294950" stroke-width="1.1" opacity=".5"/><line x1="318.5" y1="227.0" x2="253.8" y2="311.8"
+             stroke="#294950" stroke-width="1.1" opacity=".5"/><line x1="253.8" y1="311.8" x2="146.5" y2="311.2"
+             stroke="#294950" stroke-width="1.1" opacity=".5"/><line x1="146.5" y1="311.2" x2="81.7" y2="227.0"
+             stroke="#294950" stroke-width="1.1" opacity=".5"/><line x1="81.7" y1="227.0" x2="97.3" y2="118.1"
+             stroke="#294950" stroke-width="1.1" opacity=".5"/><line x1="97.3" y1="118.1" x2="200.0" y2="74.4"
+             stroke="#294950" stroke-width="1.1" opacity=".5"/><circle cx="200.0" cy="74.4" r="5.5" fill="#294950" opacity=".9"/><circle cx="298.6" cy="121.4" r="4.5" fill="#294950" opacity=".9"/><circle cx="318.5" cy="227.0" r="3.7" fill="#294950" opacity=".9"/><circle cx="253.8" cy="311.8" r="4.5" fill="#294950" opacity=".9"/><circle cx="146.5" cy="311.2" r="3.1" fill="#294950" opacity=".9"/><circle cx="81.7" cy="227.0" r="6.0" fill="#294950" opacity=".9"/><circle cx="97.3" cy="118.1" r="4.1" fill="#294950" opacity=".9"/>
+  <circle cx="200" cy="200" r="42" fill="#F7F5EF" opacity=".88"/>
+  <text x="200" y="200" text-anchor="middle" dominant-baseline="central"
+        font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="34"
+        letter-spacing="2" fill="#294950">T</text>
+</svg>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanctuary Chiang Mai</title>
+<meta name="claude:search" content="A cohort report from a two-week founder residency, laid out as a long editorial web page. It answers one question, how ideas about civilizational transformation can spread at scale, with a four-layer thesis, the projects the group worked on, what was learned and a proposal for a campus. Olive bands, a serif display face and one landscape photograph.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --paper:light-dark(#f3efe6,#1a1915);--paper2:light-dark(#ece6d8,#211f19);--card:light-dark(#fff,#211f19);
+  --ink:light-dark(#1c1a16,#ece7da);--soft:light-dark(#46412f,#c7c0ad);--muted:light-dark(#7c735f,#9a927d);--line:light-dark(#cfc7b5,#38352b);
+  --olive:light-dark(#5b6340,#8d9768);--deep:light-dark(#3e4530,#20241a);--deepest:light-dark(#2f3426,#141710);
+  --clay:light-dark(#b0492f,#d4795a);--claysoft:#d98a68;--gold:#c9a95f;--ondark:#e9e2d0;--mutedark:#aaa68f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:72px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,50px)}h3{font-size:23px;line-height:1.15}
+em{font-style:italic}
+a{color:inherit}
+.in{max-width:1120px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+section{padding:76px 0}
+.dark{background:var(--deep);color:var(--ondark)}.deepest{background:var(--deepest);color:var(--ondark)}
+.alt{background:var(--paper2)}
+.k{font-size:13px;font-weight:600;color:var(--clay);margin-bottom:14px}
+.dark .k,.deepest .k{color:var(--gold)}
+.lead{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(19px,2.3vw,23px);line-height:1.42;color:var(--soft);max-width:66ch;margin-top:18px}
+.dark .lead,.deepest .lead{color:var(--ondark)}
+p+p{margin-top:12px}
+.prose{max-width:68ch}
+
+/* hero */
+.hero{position:relative;color:#f6f1e4;min-height:min(92vh,860px);display:flex;align-items:flex-end;background:#2f3426 url(mountain-view.jpg) center 62%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,16,.15) 0%,rgba(20,23,16,.35) 40%,rgba(20,23,16,.92) 100%)}
+.hero .in{position:relative;width:100%;padding-bottom:56px;padding-top:120px}
+.hero .k{color:#f0d79a}
+.hero h1{font-size:clamp(56px,11vw,118px);font-weight:300;letter-spacing:-.03em}
+.hero h1 em{color:#f2b08f}
+.hero .q{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(20px,2.8vw,30px);max-width:760px;margin-top:22px;line-height:1.3}
+.stats{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:40px}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(30px,4.6vw,42px);line-height:1}
+.stat span{font-size:13px;color:#d7cfb9}
+.credit{position:absolute;right:16px;top:14px;font-size:12px;color:#e9e2d0;opacity:.8}
+
+/* nav */
+nav{background:var(--paper);border-bottom:1px solid var(--line);z-index:5}
+nav .in{display:flex;gap:22px;overflow-x:auto;padding-block:14px;white-space:nowrap;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:14px;color:var(--soft)}nav a:hover{color:var(--clay)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+
+/* answer */
+.answer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:34px}
+.oneline{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(24px,3.3vw,34px);line-height:1.28}
+.oneline em{color:var(--clay)}
+.stack{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.layer i{font-style:normal;font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1;color:var(--clay)}
+.layer b{font-weight:600}.layer p{font-size:14.5px;color:var(--soft);margin-top:2px}
+@media(max-width:820px){.answer{grid-template-columns:minmax(0,1fr)}}
+
+/* thesis band */
+.thesis blockquote{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(22px,3.3vw,34px);line-height:1.3;max-width:900px;margin-top:8px}
+.thesis blockquote em{color:var(--claysoft)}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:46px;border-top:1px solid rgba(233,226,208,.2)}
+.col{padding:22px 22px 4px;border-left:1px solid rgba(233,226,208,.2)}
+.col:first-child{border-left:0;padding-left:0}
+.col .n{font-family:Fraunces,Georgia,serif;font-size:44px;line-height:1;color:var(--gold)}
+.col h3{font-size:25px;margin:8px 0 6px;color:var(--ondark)}
+.col .what{font-size:14.5px;color:var(--ondark);opacity:.92}
+.col .lbl{font-size:12.5px;font-weight:600;color:var(--gold);margin:16px 0 6px}
+.col ul{list-style:none;display:grid;gap:7px}
+.col li{font-size:14px;line-height:1.4;color:var(--ondark)}
+.col li span{display:block;color:var(--mutedark);font-size:12.5px}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:520px){.map{grid-template-columns:minmax(0,1fr)}.col{border-left:0;padding-left:0;border-top:1px solid rgba(233,226,208,.2)}}
+
+/* group */
+.groups{display:grid;gap:34px;margin-top:34px}
+.gq{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:21px;color:var(--olive);margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.card .nm{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:500}
+.card .tag{font-size:12px;color:var(--muted);margin-left:6px;font-family:Inter,sans-serif;font-weight:500}
+.card .pj{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--clay);font-size:15.5px;margin:4px 0 6px}
+.card p{font-size:13.5px;line-height:1.48;color:var(--soft)}
+
+/* programme */
+.weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+.wk h3{font-size:22px}.wk .d{font-size:13px;color:var(--muted);margin:4px 0 12px}
+.wk ul{list-style:none;display:grid;gap:8px}
+.wk li{font-size:14.5px;line-height:1.38;padding-left:16px;position:relative}
+.wk li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--olive)}
+.wk li.t::before{background:var(--clay)}
+.wk li small{color:var(--muted);font-size:12.5px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--olive)}
+.legend span.t::before{background:var(--clay)}
+@media(max-width:860px){.weeks{grid-template-columns:minmax(0,1fr)}}
+
+/* features */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;margin-top:30px;align-items:start}
+.feature+.feature{margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
+.feature .tagline{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:19px;color:var(--olive);margin-top:10px}
+.block{border-left:2px solid var(--clay);padding-left:18px}
+.block+.block{margin-top:22px}
+.block .bk{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.block ul{padding-left:18px;display:grid;gap:5px;font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 4px}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.nums b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:32px;line-height:1;color:var(--clay)}
+.nums span{font-size:12.5px;color:var(--soft)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:860px){.feature{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:26px}
+
+/* learned */
+.bars{display:grid;gap:12px;margin-top:30px;max-width:900px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:14px;align-items:center}
+.bar .lab{font-size:15px}
+.bar .lab small{display:block;color:var(--muted);font-size:13px}
+.bar .tr{grid-column:1/-1;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:-4px}
+.bar .tr i{display:block;height:100%;background:var(--clay);border-radius:4px}
+.bar .ct{text-align:right;font-family:Fraunces,Georgia,serif;font-size:20px;grid-row:1;grid-column:2}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:40px}
+.two .card h3{font-size:22px;margin-bottom:10px}
+.two ul{padding-left:18px;display:grid;gap:7px;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* change */
+.changes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;margin-top:34px;border-top:1px solid rgba(233,226,208,.2)}
+.chg{padding:20px 22px 20px 0;border-bottom:1px solid rgba(233,226,208,.2)}
+.chg h3{font-size:21px;color:var(--ondark)}
+.chg p{font-size:14.5px;margin-top:6px;color:var(--ondark);opacity:.9}
+
+/* campus */
+.campus{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;margin-top:34px;align-items:start}
+.conds{display:grid;gap:8px}
+.cond{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.cond i{font-style:normal;font-family:Fraunces,Georgia,serif;color:var(--muted);font-size:18px}
+.cond b{font-weight:600;font-size:15px}.cond p{font-size:13.5px;color:var(--soft);margin-top:2px}
+.st{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.st.y{background:var(--olive);color:#f6f1e4}.st.p{background:var(--gold);color:#2b2615}.st.o{border:1px solid var(--line);color:var(--muted)}
+.steps{display:grid;gap:14px;margin-top:22px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+.step i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+.step p{font-size:15px}
+@media(max-width:860px){.campus{grid-template-columns:minmax(0,1fr)}}
+
+.role4{margin-top:64px;border-top:1px solid var(--line);padding-top:36px;max-width:860px}
+.role4 h3{font-size:clamp(26px,3vw,34px);margin:6px 0 12px}
+.block ul li b{font-weight:600}
+
+.shot{margin:22px 0 0}
+.shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+.shot figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.pquote{font-family:Fraunces,Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(26px,3.6vw,40px);line-height:1.25;max-width:980px}
+.qby{font-size:14px;font-weight:600;color:var(--clay);margin-top:12px}
+.day{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px}
+.day h3{font-size:22px;margin-bottom:14px}
+.slots{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:2px solid var(--line);padding-top:0}
+.slots li{position:relative;padding:16px 12px 4px 0}
+.slots li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--olive);border:2px solid var(--card)}
+.slots li:nth-child(4)::before{background:var(--clay)}
+.slots b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px;color:var(--clay);line-height:1.1}
+.slots .sl{display:block;font-weight:600;font-size:14.5px;margin-top:6px}
+.slots small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+@media (max-width:760px){.slots{grid-template-columns:1fr;border-top:none;border-left:2px solid var(--line);padding-left:16px}.slots li{padding:6px 0 12px}.slots li::before{top:12px;left:-23px}}
+.trips{margin-top:44px}
+.trips h3{font-size:clamp(24px,2.8vw,30px);margin-bottom:10px}
+.trips .prose{max-width:70ch}
+.triplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:20px}
+.triplist>div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.triplist b{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px}
+.triplist span{display:block;font-size:12.5px;color:var(--muted);margin:3px 0 8px}
+.triplist p{font-size:14px;color:var(--soft);line-height:1.45}
+
+.steps4{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px;max-width:none}
+.steps4 li{counter-increment:st;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:15px;color:var(--soft);line-height:1.45}
+.steps4 li::before{content:counter(st);display:block;font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1;color:var(--clay);margin-bottom:8px}
+.steps4 b{color:var(--ink);font-weight:600}
+@media (max-width:860px){.steps4{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps4{grid-template-columns:1fr}}
+
+.pq{margin:26px 0 0;padding:6px 0 6px 26px;border-left:3px solid var(--clay);max-width:860px}
+.pq blockquote{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(20px,2.4vw,26px);line-height:1.35;color:var(--ink)}
+.pq figcaption{font-size:13.5px;font-weight:600;color:var(--clay);margin-top:10px}
+.card .who{display:flex;align-items:center;gap:12px}.card .pic{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}
+.showed{margin-top:56px;padding-top:30px;border-top:1px solid rgba(233,226,208,.25)}
+.sh3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:16px}
+.sh3 h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:21px;line-height:1.3;color:var(--ondark)}
+.sh3 p{margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--mutedark)}
+.sh3 .open h3{color:var(--gold)}
+@media (max-width:860px){.sh3{grid-template-columns:1fr}}
+/* conditions */
+.conds5{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:34px}
+.conds5{align-items:start}
+.area{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0}
+.area summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px}
+.area summary::-webkit-details-marker{display:none}
+.area summary::after{content:"+";font-size:24px;line-height:1;color:var(--clay);transition:transform .2s}
+.area[open] summary::after{transform:rotate(45deg)}
+.area summary:hover h3{color:var(--clay)}
+.area summary:focus-visible{outline:2px solid var(--clay);outline-offset:2px;border-radius:6px}
+.area .body{display:flex;flex-direction:column;gap:12px;padding:0 22px 20px}
+.area h3{font-size:25px}
+.area ul{list-style:none;display:grid;gap:6px}
+.area li{font-size:15px;padding-left:16px;position:relative}
+.area li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--olive)}
+.area .cm{border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--soft)}
+.area .cm b{display:block;font-size:12.5px;color:var(--clay);font-weight:600;margin-bottom:3px}
+
+footer{background:var(--deepest);color:var(--ondark);padding:64px 0 48px}
+footer .oneline{color:var(--ondark)}footer .oneline em{color:var(--claysoft)}
+footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="credit">4seas Mountain View, Hang Dong</span>
+  <div class="in">
+    <div class="k">Sanctuary cohort report · Chiang Mai, Thailand · December 2026</div>
+    <h1>Sanctuary <em>Chiang Mai</em></h1>
+    <p class="q">How might we spread concepts about civilizational transformation at scale?</p>
+    <div class="stats">
+      <div class="stat"><b>Dec 10–25</b><span>Two weeks, one house</span></div>
+      <div class="stat"><b>6</b><span>Stayed in the house</span></div>
+      <div class="stat"><b>6</b><span>Joined from Chiang Mai</span></div>
+      <div class="stat"><b>3</b><span>In the online cohort</span></div>
+      <div class="stat"><b>2</b><span>Showcases at 4seas</span></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="in">
+  <a href="#answer">The answer</a><a href="#thesis">Our thesis</a><a href="#group">The group</a><a href="#anchor">Michel Bauwens</a><a href="#programme">The two weeks</a><a href="#conditions">Conditions</a><a href="#projects">Projects</a><a href="#learned">What we learned</a>
+</div></nav>
+
+<section id="answer">
+  <div class="in">
+    <div class="k">The question</div>
+    <h2>How might ideas of civilizational transition spread at scale?</h2>
+    <p class="lead">Sanctuary Chiang Mai brought builders, writers and researchers into one house at 4seas Mountain View. Before we began, we decided with Michel Bauwens, founder of the P2P Foundation, to validate how ideas of civilizational transition could reach people beyond a small circle.</p>
+  </div>
+</section>
+
+<section id="thesis" class="dark thesis">
+  <div class="in">
+    <div class="k">Our thesis</div>
+    <blockquote>Ideas of civilizational transition spread at scale when people <em>internalise them with expert mentorship</em>, <em>apply them to tangible projects</em>, <em>retain an embodied representation of what they learn</em>, and are able to <em>pass it on in lived experiences</em>. Our projects form a stack that addresses each:</blockquote>
+    <div class="map">
+      <div class="col"><div class="n">1</div><h3>High-agency builders</h3>
+        <p class="what">Residents need to be self-directed and show curiosity for locally relevant topics. Anna's "Magic Academy" project helps people develop agency and become their best selves fast. Sanctuary's onboarding and curation mechanism filters a cohort with the best fit.</p>
+        <div class="lbl">From the residency</div>
+        <ul><li>Magic Academy<span>Anna · the path to high agency</span></li><li>Accelerated learning<span>Alex · concepts anchored in physical words</span></li><li>Longevity Foundation<span>A longevity second brain for each resident</span></li></ul></div>
+      <div class="col"><div class="n">2</div><h3>Safe containers</h3>
+        <p class="what">Salons, flash talks and peer-feedback sessions create trusted places where ideas surface, get tested and rapidly improve.</p>
+        <div class="lbl">From the residency</div>
+        <ul><li>Seminars and lectures<span>Michel · on the way to a neo-university</span></li><li>Magnetic hubs and flash talks<span>Anastasia · which places draw the right people</span></li><li>Co-created community architecture<span>Tisza</span></li></ul></div>
+      <div class="col"><div class="n">3</div><h3>Private database</h3>
+        <p class="what">Session synthesis, the Rebuild Lab and the living archive turn conversations and transcripts into knowledge that builds concrete claims.</p>
+        <div class="lbl">From the residency</div>
+        <ul><li>Living archive<span>Darren · every claim traced to its source</span></li><li>Rebuild Lab<span>Anastasia · a game that revives dead projects</span></li><li>Federation of wikis and small language models<span>Michel</span></li><li>Web3 case study review<span>Justina</span></li></ul></div>
+      <div class="col"><div class="n">4</div><h3>Viral distribution</h3>
+        <p class="what">Visual hooks and storytelling on existing social networks attract attention. In person, performance arts do the same: tarot, magic, dance, poi, fashion and music draw people in to spark curiosity and conversations.</p>
+        <div class="lbl">From the residency</div>
+        <ul><li>The house app<span>Run by the residents, for the residents</span></li><li>Magic show<span>Andrej · 19 December</span></li><li>DJ sets<span>Anna · 19 December</span></li></ul></div>
+    </div>
+  </div>
+  <div class="in showed">
+    <div class="k">What the two weeks showed</div>
+    <div class="sh3">
+      <div><h3>People respond to what they can use.</h3><p>At 4seas they responded most to how we use AI ourselves.</p></div>
+      <div><h3>Health brings people in.</h3><p>It came up more than anything else, so we built a longevity app in the second week.</p></div>
+      <div class="open"><h3>Still open: do these ideas reach people who never met us?</h3><p>That's the test for the next edition.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="group">
+  <div class="in">
+    <div class="k">The group</div>
+    <h2>6 in the house, 3 collaborators online, and 24 observers</h2>
+    <p class="lead">From many countries: builders of knowledge, community and longevity tools, researchers in AI and web3, a philosopher of the commons, an architect, and a writer and coach.</p>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+
+<section id="anchor" class="alt">
+  <div class="in">
+    <div class="feature">
+      <div>
+        <div class="k">The intellectual anchor</div>
+        <h2>Michel Bauwens</h2>
+        <p class="lead">Michel Bauwens, founder of the P2P Foundation, opened the residency. He gave two seminars on civilizational transition over the first two days, on 11 and 12 December, and stayed with the residents in the house for four days.</p>
+        <p class="prose" style="margin-top:16px">His seminars gave the group its starting question, the one this report is built around. His own project, a federation of wikis and small language models, is meant to grow these unstructured seminars for builders into a neo-university. Darren is working with him on synthesizing the P2P Foundation wiki.</p>
+      </div>
+      <div>
+        <figure class="shot" style="margin-top:0;max-width:360px"><img src="people/michel-bauwens.jpg" alt="Portrait of Michel Bauwens" loading="lazy"><figcaption>Michel Bauwens, founder of the P2P Foundation.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programme" class="alt">
+  <div class="in">
+    <div class="k">The two weeks</div>
+    <h2>Observe, build, show</h2>
+    <figure class="pq"><blockquote>“I'd love to see Sanctuary become part of a network of living experiments in a civilization that we're trying to create, with the capacity to learn and evolve together.”</blockquote><figcaption>Darren Zal</figcaption></figure>
+    <p class="lead">People flew in from different countries through our existing network: no ads, no marketing. Seminars came first, then a daily rhythm: breakfast and a morning kick-off, deep work, movement, dinner together. Sessions grew out of what residents offered, and were put on one shared calendar.</p>
+    <div class="day">
+      <h3>A day in the house</h3>
+      <ol class="slots">
+        <li><b>9:00</b><span class="sl ex">Exercise</span><small>Workouts, hikes or a walk in the valley</small></li>
+        <li><b>10:00</b><span class="sl ci">Morning check-in</span><small>What each person plans for the day, and what they need</small></li>
+        <li><b>11:00</b><span class="sl wk2">Deep work</span><small>Each resident on their own project</small></li>
+        <li><b>Afternoon</b><span class="sl ss">Sessions and field trips</span><small>Offered by residents, on one shared calendar</small></li>
+        <li><b>19:00</b><span class="sl dn">Dinner together</span><small>At the house or the restaurant next door</small></li>
+        <li><b>23:00</b><span class="sl bd">Bedtime</span><small>The house's agreed time</small></li>
+      </ol>
+    </div>
+    <div class="weeks" id="weeks"></div>
+    <div class="legend"><span>Learning, building and moving together</span><span class="t">Where the work met an audience</span></div>
+    <div class="trips">
+      <h3>Embedded in Chiang Mai</h3>
+      <p class="prose">Sanctuary only works if it is locally embedded. The group flies in from different countries and turns to the immediate challenges and opportunities of Chiang Mai. Over the two weeks they observe them, build solutions, and show those solutions: first to each other, then to people outside Sanctuary, at 4seas, to strangers who stopped by to see what the group was doing, and to people online.</p>
+      <p class="prose">The field trips are there to anchor the international group in the local ecosystem. They took us out of the house to meet the people already working on the ground, and each one added to our understanding of what Chiang Mai needs locally, and of what it can connect with as a hub of international talent.</p>
+      <div class="triplist">
+        <div><b>Natalie's land</b><span>13 and 17 December</span><p>A session on the eight forms of capital, then building a brick house together in the morning cool.</p></div>
+        <div><b>4seas longevity field trip</b><span>16 December</span><p>A day on longevity practice with our hosts, followed by co-working.</p></div>
+        <div><b>Dev's food forest</b><span>18 December</span><p>How food is grown locally, and what a kitchen supplied by nearby farms could look like.</p></div>
+        <div><b>Temple hikes</b><span>13 and 23 December</span><p>Walks to the temples around Mountain View, before breakfast.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="in">
+    <div class="k">How it works</div>
+    <h2>Practical methods for spreading concepts about civilizational transition</h2>
+    <p class="lead">Spreading ideas of civilizational transition takes more than one method. It works in four steps, and we built a tool for each:</p>
+    <ol class="steps4">
+      <li><b>High-agency builders.</b> Start with high-agency individuals and a longevity foundation.</li>
+      <li><b>Safe containers.</b> Run the house and its events so there is time and space for constructive discourse.</li>
+      <li><b>Private database.</b> Capture what is learned and structure it into insights people can apply.</li>
+      <li><b>Viral distribution.</b> Turn that knowledge into content people want to watch, through storytelling and visual appeal.</li>
+    </ol>
+
+    <div class="feature">
+      <div>
+        <div class="k">High-agency builders · built in the house, 19–24 December</div>
+        <h3 style="font-size:clamp(28px,3.6vw,38px)">Longevity Foundation: tools and a second brain for your health</h3>
+        <p class="tagline">Your data stays on your own computer</p>
+        <p class="prose" style="margin-top:16px">Health came up more than anything else, and everyone wanted to be their best self. So during the second week we built a longevity app that each resident runs on their own computer. Short morning and evening check-ins (sleep, body, social), Garmin data compared with your own seven-night baseline, a weekly review, N=1 experiments, lab results, goals and protocols, and a timetable for the day. Its design draws on Oss's PTDS, and the app is a collaboration between Oss and Sanctuary.</p>
+        <p class="prose">Measure your baseline body composition, HR/HRV, blood work, or grip strength to work on and track improvements in the app.</p>
+      </div>
+      <div>
+        <figure class="shot" style="margin-top:0"><img src="health-agent.jpg" alt="The Longevity Foundation's Today screen: last night's sleep of 7 hours 42 minutes, HRV, resting heart rate, steps, intensity and stress, each compared with the person's own 7-day average, with sleep timing and steps flagged as off balance" loading="lazy"><figcaption>The Today screen: each measure is compared with your own 7-night average, and anything off balance is flagged.</figcaption></figure>
+        <figure class="shot" style="margin-top:22px"><img src="measurement.jpg" alt="Anna checks her results on a phone next to a body composition scale and other measuring equipment, while a staff member looks on" loading="lazy"><figcaption>Measuring a baseline to track in the app.</figcaption></figure>
+      </div>
+    </div>
+
+
+    <div class="feature">
+      <div>
+        <div class="k">Safe containers · Anastasia</div>
+        <h3 style="font-size:clamp(28px,3.6vw,38px)">Salons: high-trust rooms as social infrastructure</h3>
+        <p class="tagline">You cannot build high-trust digital systems without high-trust social systems</p>
+        <p class="prose" style="margin-top:16px">From the first day, Anastasia held salons in the house, in person and online at the same time. They ran on different topics throughout the two weeks, alongside the project deep dives. Her starting point is research into how salons have shaped history, and what kinds of people and places they drew. She shared the first part in a short talk at 4seas.</p>
+        <p class="prose">She looked at three moments when small rooms drove systemic change: the Invisible College and the Lunar Society in open science and industry, the Parisian salons of the 18th century in the Enlightenment, and Gertrude Stein's Paris of the 1920s in modern art and literature. From there came a second question: why some places, "magnetic cities", draw far more high-agency people than others.</p>
+      </div>
+      <div>
+        <figure class="shot" style="margin-top:0"><img src="salons.jpg" alt="Four photos of salons at the residency: a talk in front of a wall of sticky notes, a group in armchairs around a low table, a talk under red light with a projected slide titled After the Anthropocene, and an open dome with yoga mats" loading="lazy"><figcaption>Salons in the house, in red light, and in the dome.</figcaption></figure>
+        <div class="block" style="margin-top:22px"><div class="bk">Flash talks</div><p>Five minutes, no pressure to present, about anything you want to geek out on. The format led to unexpected links between projects, such as a map connecting white papers, and Anna reshaped the one-line pitch of her Magic Academy there. After the 4seas presentation, Anastasia hosted a round at the house.</p></div>
+        <div class="block"><div class="bk">Rebuild Lab</div><p>A role-playing game she designed: players study an open-source project that stalled, roast what went wrong, and salvage what is worth keeping. The group played it on 23 December with Cabin DAO and came away with a redesigned blueprint. She is continuing it.</p></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <div class="k">Private database · Darren Zal</div>
+        <h3 style="font-size:clamp(28px,3.6vw,38px)">A knowledge base that extracts claims, hypotheses, and questions</h3>
+        <p class="tagline">Knowledge infrastructure for regeneration</p>
+        <p class="prose" style="margin-top:16px">Each session is recorded and processed beyond a transcript: the tool draws out insights, questions and claims, and connects them across sessions. Around that sit a layered map, a calendar, a way to check what was said, and a map of shared resources.</p>
+        <p class="prose">Darren imagines this across hundreds or thousands of communities. It overlaps with what spreading knowledge of civilizational transition needs, and with his work with Michel on synthesizing the P2P Foundation wiki.</p>
+        <p class="prose">It also holds the house itself: the schedule, a map, needs and offers, a calendar and a shared AI agent the residents can ask.</p>
+        <figure class="pq"><blockquote>“People do not want more apps.”</blockquote><figcaption>What we learned building it</figcaption></figure>
+      </div>
+      <div>
+        <figure class="shot" style="margin-top:0"><img src="knowledge-base.jpg" alt="The knowledge base's home page: an AI-written summary of what the group explored in Chiang Mai, the latest session recap, and the sessions of the first week by day" loading="lazy"><figcaption>The residency's home page in the knowledge base. Its summary is AI-written and not yet approved.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <div class="k">Viral distribution · Anna Zhu</div>
+        <h3 style="font-size:clamp(28px,3.6vw,38px)">Video material with real humans</h3>
+        <p class="tagline">Storytelling and visual appeal</p>
+        <p class="prose" style="margin-top:16px">Anna's short film from the residency tells a story rather than explaining a theory. It invites people to Sanctuary as an antidote to mainstream and legacy institutions: universities, companies, the healthcare system and markets.</p>
+      </div>
+      <div>
+        <figure class="shot" style="margin-top:0"><video src="anna-video.mp4" poster="anna-video-poster.jpg" controls playsinline preload="metadata" style="width:100%;display:block;border-radius:4px"></video><figcaption>Anna's film, with Chinese subtitles.</figcaption></figure>
+        <div class="block" style="margin-top:22px"><div class="bk">Where it stands</div><p>It will be shared on YouTube and with our community.</p></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:72px;font-size:28px">The other projects in the house</h3>
+    <div class="more" id="more"></div>
+  </div>
+</section>
+
+<section id="conditions">
+  <div class="in">
+    <div class="k">The conditions</div>
+    <h2>What made the container work</h2>
+    <p class="lead">Sanctuary brings a small, curated group to one place to build something that place needs, and to find out what it needs to become a permanent base. Chiang Mai showed which conditions matter. Here is each one, and how this edition measured up.</p>
+    <div class="conds5" id="conds5"></div>
+  </div>
+</section>
+
+<section id="learned" class="alt">
+  <div class="in">
+    <div class="k">What we learned</div>
+    <h2>Opportunities for improvement</h2>
+    <p class="lead">People felt accepted for who they are, found synchronicity after about a week and felt motivated to extend their stay. But the first week was intense, the second felt more like a holiday, and the first 4seas presentation lacked clarity on what sets Sanctuary apart from ordinary co-living. In the closing call we discussed opportunities for improvement.</p>
+    <div class="bars" id="bars"></div>
+    <div class="two">
+      <div class="card"><h3>What worked</h3><ul>
+        <li>People felt accepted, focused on what they love, and bonded across nations.</li>
+        <li>Michel's seminars on civilizational transition opened the residency.</li>
+        <li>Living with our own tools: at the 4seas presentation, people responded most to how we use AI.</li>
+        <li>Morning check-ins, timeline planning, goals with deadlines, and needs and offers, once we started them in week two.</li>
+        <li>The place itself: nature, temples and a food forest.</li>
+      </ul></div>
+      <div class="card"><h3>What didn't</h3><ul>
+        <li>Letting the group organize the foundations (i.e., food, internet, and cleanliness in the house).</li>
+        <li>Too many activities and an uneven rhythm, with little protected deep work.</li>
+        <li>The host presenting the group's work, where the residents should have presented their own.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="in">
+    <p class="meta">Sanctuary · Chiang Mai · December 2026 · Prepared for the cohort and our partners at 4seas · thesanctuary.to</p>
+  </div>
+</footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const groups = [
+  { q: 'How do ideas and knowledge spread?', people: [
+    ['Michel Bauwens','From Chiang Mai','Federation of wikis and small language models','Unstructured seminars for builders of privacy-first infrastructure, meant to grow into a neo-university.'],
+    ['Darren Zal','Stayed in the house','Knowledge infrastructure for regeneration','Tools that track what is known, who claims it and on what evidence.'],
+    ['Alex','From Chiang Mai','Accelerated learning framework','A book and method that define abstract concepts through physical words and processes.'],
+    ['Justina Švitraitė','Online','Web3 case study review','Revisiting the most interesting web3 projects for their lessons and failures.'] ]},
+  { q: 'How do communities run themselves?', people: [
+    ['Jeff Emmett','From Chiang Mai','Self-hosted community infrastructure','Peer-to-peer tools for finance, governance, data and agent cooperation.'],
+    ['Manvi Singh','From Chiang Mai','Clearing path for agency','Connecting people to problems by their interests and actions, not their titles.'],
+    ['Tisza','Stayed in the house','Low-tech community architecture','Low-tech methods for families facing property crises, built on peer-to-peer principles.'],
+    ['Daniel Do','Online','AI and blockchain research collective','Prototyping regenerative communities and future social models.'] ]},
+  { q: 'How do we change ourselves?', people: [
+    ['Anna Zhu','Stayed in the house','Magic Academy','The path from NPC to main character: take ownership of your own life, change one thing at a time, and master systems and yourself.'],
+    ['Oss','From Chiang Mai','PTDS','Lightweight health tracking that joins how you feel with what your body measures.'],
+    ['Joe Lightfoot','From Chiang Mai','Becoming Community Creatures','A writer, podcaster and coach on the inner journey a regenerative culture needs.'],
+    ['Anastasia','Stayed in the house','Rebuild Lab','A role-playing game in which players study dead projects and revive what was worth keeping.'],
+    ['Kyle MacLean Smith','Online','Founder support agents','AI agents that help founders in high-failure programmes do better work in less time.'] ]},
+  { q: 'Holding the container', people: [
+    ['Andrej Berlin','Stayed in the house · host','Sanctuary','Designed the container, the schedule and the house tools.'] ]}
+];
+const pics = {'Michel Bauwens':'michel-bauwens.jpg','Darren Zal':'darren-zal.svg','Alex':'alex.svg','Justina Švitraitė':'justina-svitraite.svg','Jeff Emmett':'jeff-emmet.svg','Manvi Singh':'manvi-singh.svg','Tisza':'tisza.svg','Daniel Do':'daniel-do.svg','Anna Zhu':'anna-zhu.jpg','Oss':'oss.svg','Joe Lightfoot':'joe-lightfoot.jpg','Anastasia':'anastasia.jpg','Kyle MacLean Smith':'kyle-maclean-smith.svg','Andrej Berlin':'andrej-berlin.jpg'};
+document.getElementById('groups').innerHTML = groups.map(g => `<div><p class="gq">${esc(g.q)}</p><div class="cards">${g.people.map(([n,t,p,d]) => `<div class="card"><div class="who">${pics[n] ? `<img class="pic" src="people/${pics[n]}" alt="" loading="lazy">` : ''}<div><span class="nm">${esc(n)}</span><span class="tag">${esc(t)}</span></div></div><div class="pj">${esc(p)}</div><p>${esc(d)}</p></div>`).join('')}</div></div>`).join('');
+
+const weeks = [
+  { h: 'Observe', d: '10–14 December', items: [
+    ['Civilizational transition with Michel Bauwens, two seminars',''],['Temple hike',''],['Demos and showcase','t'] ]},
+  { h: 'Build', d: '15–21 December', items: [
+    ['Morning kick-offs, deep work, daily exercise',''],['Brick house building with Natalie',''],['4seas longevity field trip and Dev\'s food forest',''],['Flash talks and project deep dives: five minutes to geek out','t'],['Second-brain architecture with Darren',''],['Showcase II','t'] ]},
+  { h: 'Show', d: '22–25 December', items: [
+    ['Sanctuary presentation at 4seas','t'],['Flash talks at the 4seas co-working','t'],['Rebuild Lab: social innovation RPG','t'],['UX testing salon',''],['Closing salon with presentations','t'],['Feedback session and dinner at Michel\'s','']]}
+];
+document.getElementById('weeks').innerHTML = weeks.map(w => `<div class="wk"><h3>${esc(w.h)}</h3><div class="d">${esc(w.d)}</div><ul>${w.items.map(([t,c]) => `<li class="${c}">${esc(t)}</li>`).join('')}</ul></div>`).join('');
+
+const more = [
+  ['Rebuild Lab','Anastasia','Private database','A social innovation game played on 23 December: teams pick a dead blockchain project, weigh its strengths and failures, and argue for what to revive.'],
+  ['Federation of wikis and small language models','Michel Bauwens','Private database','Wikis and small models built with other developers, connected through seminars that are meant to become a neo-university.'],
+  ['PTDS','Oss','High-agency builders','Health tracking that combines subjective notes with physiological data, to see how lifestyle changes land.'],
+  ['Clearing path for agency','Manvi Singh','High-agency builders','A platform that links people to problems, from local to civilizational, through what they care about and do.']
+];
+document.getElementById('more').innerHTML = more.map(([t,w,l,d]) => `<div class="card"><div class="tag" style="margin:0 0 4px">${esc(l)}</div><div class="nm" style="font-size:20px">${esc(t)}</div><div class="pj">${esc(w)}</div><p>${esc(d)}</p></div>`).join('');
+
+const areas = [
+  ['Curation',['Existing network of trusted alumni','Interview-based application process','6–8 people per house','Seamless operations','The same group from start to end, with no short visits','Residents who already protect their health and bring their own AI setup','Two operators: a host inside the house who keeps time and records, and a designer outside who builds and observes','A message people feel: what they would miss, not what we theorise'],'People came through the network. Short visits disrupted trust, so the next group stays fixed from start to end.'],
+  ['Longevity',['People want to be their best selves','Freedom to use individual longevity protocols','Nature and physical activities','No alcohol or other harmful substances','Shared basics for bedtime, food, exercise and meditation, each with someone accountable'],'Hikes, workouts, chi gung, sauna and ice bath worked. Bedtime and food had no fixed routine, the point the most people raised. The Longevity Foundation came out of it.'],
+  ['Programme',['Accountability and rituals','Physical activities and manual labour','Online-compatibility','Gamification of life','One starting question for the whole group','Personal goals and deliverables, named on day one','Protected deep work, with an opt-in programme around it','Residents present their own work; the host designs the container'],'Morning check-ins began in week two, and should start on day one. Brick building, an online cohort of three, side quests and the Rebuild Lab game all ran.'],
+  ['Location',['No entry ticketing','Contribution to the host ecosystem','Long-term relationships with locals','Research field trips'],'4seas gave us their space at Mountain View, 20 minutes from the city centre. A food forest field trip and a longevity field trip with 4seas.'],
+  ['Knowledge commons',['Mentorships and educators','N=1 experimentation','Digital and physical product design','Coordination infrastructure'],'Michel as the intellectual anchor. The Longevity Foundation for N=1 experiments, the house app for coordination, and Darren\'s knowledge base so the next edition builds on this one.']
+];
+document.getElementById('conds5').innerHTML = areas.map(([h,items,cm]) => `<details class="area"><summary><h3>${esc(h)}</h3></summary><div class="body"><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul><p class="cm">${esc(cm)}</p></div></details>`).join('');
+
+const fb = [
+  ['Health basics need more structure','Food, sleep, exercise and the space need fixed routines. Sleep came up as the overarching theme.',4],
+  ['The programme is too full and its rhythm uneven','Fewer activities, opt-in choices and protected deep work.',4],
+  ['The message is too abstract for outsiders','An emotional message, tied to people\'s current needs, open to AI beginners.',3],
+  ['Knowledge and relationships need continuity','Each edition should build on the last one.',3],
+  ['Participants need a clearer way to contribute','Several people wanted to give more and did not know how.',3],
+  ['The group should stay the same from start to end','Short visits disrupt trust and habits.',2],
+  ['The residency needs more visible, practical output','More people who get things done.',2],
+  ['Location choice needs more care','The burning season was a problem. Research which hubs fit best.',2],
+  ['Local ties can go deeper','How can Sanctuary contribute to Chiang Mai?',1],
+  ['The group uses little open-source AI','What would a move in that direction take?',1]
+];
+document.getElementById('bars').innerHTML = fb.map(([l,s,n]) => `<div class="bar"><div class="lab">${esc(l)}<small>${esc(s)}</small></div><div class="ct">${n} <span style="font-size:13px;color:var(--muted)">of 7</span></div><div class="tr"><i style="width:${(n/7*100).toFixed(1)}%"></i></div></div>`).join('');
+
+
+}
+</script>
+</body>
+</html>

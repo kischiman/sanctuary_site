@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Generated sigil for Manvi Singh">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#9DB3C4" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#F2EFE6" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="#F2EFE6"/>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <circle cx="200" cy="200" r="59.3" fill="none" stroke="#9DB3C4"
+             stroke-width="1.4" opacity=".7"
+             stroke-dasharray="56 18"
+             transform="rotate(114 200 200)"/><circle cx="200" cy="200" r="81.7" fill="none" stroke="#9DB3C4"
+             stroke-width="2.1" opacity=".7"
+             stroke-dasharray="51 33"
+             transform="rotate(326 200 200)"/><circle cx="200" cy="200" r="112.7" fill="none" stroke="#9DB3C4"
+             stroke-width="1.8" opacity=".7"
+             stroke-dasharray="20 12"
+             transform="rotate(158 200 200)"/><line x1="200.0" y1="72.7" x2="308.2" y2="137.5"
+             stroke="#4A6C8C" stroke-width="1.1" opacity=".5"/><line x1="308.2" y1="137.5" x2="303.8" y2="259.9"
+             stroke="#4A6C8C" stroke-width="1.1" opacity=".5"/><line x1="303.8" y1="259.9" x2="200.0" y2="331.2"
+             stroke="#4A6C8C" stroke-width="1.1" opacity=".5"/><line x1="200.0" y1="331.2" x2="92.0" y2="262.3"
+             stroke="#4A6C8C" stroke-width="1.1" opacity=".5"/><line x1="92.0" y1="262.3" x2="90.4" y2="136.7"
+             stroke="#4A6C8C" stroke-width="1.1" opacity=".5"/><line x1="90.4" y1="136.7" x2="200.0" y2="72.7"
+             stroke="#4A6C8C" stroke-width="1.1" opacity=".5"/><circle cx="200.0" cy="72.7" r="3.2" fill="#4A6C8C" opacity=".9"/><circle cx="308.2" cy="137.5" r="4.9" fill="#4A6C8C" opacity=".9"/><circle cx="303.8" cy="259.9" r="4.9" fill="#4A6C8C" opacity=".9"/><circle cx="200.0" cy="331.2" r="5.0" fill="#4A6C8C" opacity=".9"/><circle cx="92.0" cy="262.3" r="4.0" fill="#4A6C8C" opacity=".9"/><circle cx="90.4" cy="136.7" r="3.0" fill="#4A6C8C" opacity=".9"/>
+  <circle cx="200" cy="200" r="42" fill="#F7F5EF" opacity=".88"/>
+  <text x="200" y="200" text-anchor="middle" dominant-baseline="central"
+        font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="34"
+        letter-spacing="2" fill="#4A6C8C">MS</text>
+</svg>
