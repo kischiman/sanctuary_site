@@ -245,11 +245,23 @@ nav a{flex:none;text-decoration:none;font-size:14px;color:var(--soft)}nav a:hove
 .imp b{display:block;font-size:15.5px;color:var(--ink)}.imp p{font-size:14.5px;color:var(--soft);line-height:1.45;margin-top:4px}
 .imp small{display:block;font-size:12px;color:var(--muted);margin-top:6px}
 @media (max-width:760px){.imp{grid-template-columns:1fr}}
-.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 10px}
-.apps a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px;color:var(--ink);transition:border-color .2s}
-.apps a:hover{border-color:var(--clay)}.apps a span{display:block;font-family:Fraunces,Georgia,serif;font-size:19px}.apps a span::after{content:" ↗";color:var(--clay);font-size:15px}
-.apps small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
-@media (max-width:760px){.apps{grid-template-columns:1fr}}
+.applinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.applinks a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 16px;color:var(--ink);font-family:Fraunces,Georgia,serif;font-size:18px;transition:border-color .2s}
+.applinks a::after{content:" ↗";color:var(--clay);font-size:14px}.applinks a.ask::after{content:" →"}
+.applinks a:hover{border-color:var(--clay)}.applinks small{display:block;font-family:Inter,sans-serif;font-size:12.5px;color:var(--muted);margin-top:2px;max-width:340px}
+.applinks a.ask{background:var(--deep);border-color:var(--deep);color:var(--ondark)}.applinks a.ask small{color:var(--mutedark)}
+.askfab{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--deep);color:var(--ondark);border:0;border-radius:999px;padding:12px 18px;font:500 14px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.askfab:hover{background:var(--clay)}
+#askdlg{margin:auto;width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 48px);border:0;border-radius:10px;padding:28px 30px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#askdlg::backdrop{background:rgba(20,17,15,.55)}
+#askdlg h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;margin:6px 0 8px}
+.askx{position:absolute;right:14px;top:10px}.askx button{background:none;border:0;font-size:28px;color:var(--muted);cursor:pointer}
+.asknote{font-size:13px;color:var(--muted);margin-bottom:14px}
+.asksug{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.asksug button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:13px Inter,sans-serif;color:var(--soft);cursor:pointer}.asksug button:hover{border-color:var(--clay);color:var(--ink)}
+#askform{display:flex;gap:8px}#askq{flex:1;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:15px Inter,sans-serif;background:var(--card);color:var(--ink)}
+#askgo{background:var(--clay);color:#fff;border:0;border-radius:6px;padding:0 20px;font:500 15px Inter,sans-serif;cursor:pointer}#askgo:disabled{opacity:.5;cursor:wait}
+#askout{margin-top:16px;font-size:15.5px;line-height:1.55;color:var(--soft)}#askout p{margin-top:8px}#askout .askedq{font-weight:600;color:var(--ink)}#askout.busy{color:var(--muted);font-style:italic}#askout.err{color:var(--clay)}
+@media print{.askfab{display:none}}
 /* conditions */
 .conds5{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:34px}
 .conds5{align-items:start}
@@ -416,11 +428,6 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
       <li><b>Private knowledge base.</b> Capture what is learned and structure it into insights people can apply.</li>
       <li><b>Viral distribution.</b> Turn that knowledge into content people want to watch, through storytelling and visual appeal.</li>
     </ol>
-    <div class="apps">
-      <a href="https://thesanctuary.to/chiangmai/health-demo/" target="_blank" rel="noopener"><span>Longevity app</span><small>Demo with made-up data</small></a>
-      <a href="https://chiangmai.thesanctuary.to/app/" target="_blank" rel="noopener"><span>House app</span><small>Mobile app for residents, sign-in needed</small></a>
-      <a href="https://sanctuary.darrenzal.xyz/" target="_blank" rel="noopener"><span>Knowledge base</span><small>Darren's knowledge management app</small></a>
-    </div>
 
     <div class="feature">
       <div>
@@ -430,6 +437,7 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
         <p class="prose" style="margin-top:16px">Health came up more than anything else, and everyone wanted to be their best self. So during the second week we built a longevity app that each resident runs on their own computer. Short morning and evening check-ins (sleep, body, social), Garmin data compared with your own seven-night baseline, a weekly review, N=1 experiments, lab results, goals and protocols, and a timetable for the day. Its design draws on Oss's PTDS, and the app is a collaboration between Oss and Sanctuary.</p>
         <p class="prose">Measure your baseline body composition, HR/HRV, blood work, or grip strength to work on and track improvements in the app.</p>
         <div class="block" style="margin-top:22px"><div class="bk">Why try to live longer if the future looks grim?</div><p>Because the future is not settled, and changing it takes time and energy. A civilizational transition plays out over decades, and the people carrying it need to stay healthy, clear-headed and in charge of their own lives for that long. In the house, longevity was not about adding years to wait out a bad future. It was the foundation for the agency to shape a better one, starting with sleep, food, movement and the people around you.</p></div>
+        <p class="applinks"><a href="https://thesanctuary.to/chiangmai/health-demo/" target="_blank" rel="noopener">Try the longevity app<small>A demo with made-up data</small></a></p>
       </div>
       <div>
         <figure class="shot" style="margin-top:0"><img src="health-agent.jpg" alt="The Longevity Foundation's Today screen: last night's sleep of 7 hours 42 minutes, HRV, resting heart rate, steps, intensity and stress, each compared with the person's own 7-day average, with sleep timing and steps flagged as off balance" loading="lazy"><figcaption>The Today screen: each measure is compared with your own 7-night average, and anything off balance is flagged.</figcaption></figure>
@@ -445,6 +453,7 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
         <p class="tagline">You cannot build high-trust digital systems without high-trust social systems</p>
         <p class="prose" style="margin-top:16px">From the first day, Anastasia held salons in the house, in person and online at the same time. They ran on different topics throughout the two weeks, alongside the project deep dives. Her starting point is research into how salons have shaped history, and what kinds of people and places they drew. She shared the first part in a short talk at 4seas.</p>
         <p class="prose">She looked at three moments when small rooms drove systemic change: the Invisible College and the Lunar Society in open science and industry, the Parisian salons of the 18th century in the Enlightenment, and Gertrude Stein's Paris of the 1920s in modern art and literature. From there came a second question: why some places, "magnetic cities", draw far more high-agency people than others.</p>
+        <p class="applinks"><a href="https://chiangmai.thesanctuary.to/app/" target="_blank" rel="noopener">Open the house app<small>The residents' mobile app for the schedule, map and needs and offers. Sign-in needed.</small></a></p>
       </div>
       <div>
         <figure class="shot" style="margin-top:0"><img src="salons.jpg" alt="Four photos of salons at the residency: a talk in front of a wall of sticky notes, a group in armchairs around a low table, a talk under red light with a projected slide titled After the Anthropocene, and an open dome with yoga mats" loading="lazy"><figcaption>Salons in the house, in red light, and in the dome.</figcaption></figure>
@@ -460,6 +469,7 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
         <p class="prose">Darren imagines this across hundreds or thousands of communities. It overlaps with what spreading knowledge of civilizational transition needs, and with his work with Michel on synthesizing the P2P Foundation wiki.</p>
         <p class="prose">It also holds the house itself: the schedule, a map, needs and offers, a calendar and a shared AI agent the residents can ask.</p>
         <figure class="pq"><blockquote>“People do not want more apps.”</blockquote><figcaption>What we learned building it</figcaption></figure>
+        <p class="applinks"><a href="https://sanctuary.darrenzal.xyz/" target="_blank" rel="noopener">Open the knowledge base<small>Darren's knowledge management app. The Chiang Mai sessions are for residents only.</small></a></p>
       </div>
       <div>
         <figure class="shot" style="margin-top:0"><img src="knowledge-base.jpg" alt="The knowledge base's home page: an AI-written summary of what the group explored in Chiang Mai, the latest session recap, and the sessions of the first week by day" loading="lazy"><figcaption>The residency's home page in the knowledge base. Its summary is AI-written and not yet approved.</figcaption></figure>
@@ -614,5 +624,6 @@ document.getElementById('impcount').textContent = fb.length + ' points';
 
 }
 </script>
+
 </body>
 </html>
