@@ -216,6 +216,10 @@ nav a{flex:none;text-decoration:none;font-size:14px;color:var(--soft)}nav a:hove
 #timeline .ev span.t{color:var(--clay)}
 .tl{padding-bottom:10px}
 @media (max-width:620px){#timeline .dt small{display:none}#timeline .dt{font-size:12px}#timeline .ph{font-size:10px}}
+.faces{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:22px 14px;margin-top:30px}
+.faces li{text-align:center}
+.faces img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--line);display:block;margin:0 auto 8px}
+.faces span{font-size:14px;font-weight:500;color:var(--ink);line-height:1.3;display:block}
 /* conditions */
 .conds5{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:34px}
 .conds5{align-items:start}
@@ -258,7 +262,7 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
 </header>
 
 <nav aria-label="Sections"><div class="in">
-  <a href="#answer">The answer</a><a href="#thesis">Our thesis</a><a href="#group">The group</a><a href="#anchor">Michel Bauwens</a><a href="#programme">The two weeks</a><a href="#conditions">Conditions</a><a href="#projects">Projects</a><a href="#learned">What we learned</a>
+  <a href="#answer">The answer</a><a href="#group">The group</a><a href="#thesis">Our thesis</a><a href="#anchor">Michel Bauwens</a><a href="#programme">The two weeks</a><a href="#conditions">Conditions</a><a href="#projects">Projects</a><a href="#learned">What we learned</a>
 </div></nav>
 
 <section id="answer">
@@ -266,6 +270,15 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
     <div class="k">The question</div>
     <h2>How might ideas of civilizational transition spread at scale?</h2>
     <p class="lead">Sanctuary Chiang Mai brought builders, writers and researchers into one house at 4seas Mountain View. Before we began, we decided with Michel Bauwens, founder of the P2P Foundation, to validate how ideas of civilizational transition could reach people beyond a small circle.</p>
+  </div>
+</section>
+
+<section id="group">
+  <div class="in">
+    <div class="k">The group</div>
+    <h2>6 in the house, 3 collaborators online, and 24 observers</h2>
+    <p class="lead">From many countries: builders of knowledge, community and longevity tools, researchers in AI and web3, a philosopher of the commons, an architect, and a writer and coach.</p>
+    <div class="groups" id="groups"></div>
   </div>
 </section>
 
@@ -299,15 +312,6 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
       <div><h3>Health brings people in.</h3><p>It came up more than anything else, so we built a longevity app in the second week.</p></div>
       <div class="open"><h3>Still open: do these ideas reach people who never met us?</h3><p>That's the test for the next edition.</p></div>
     </div>
-  </div>
-</section>
-
-<section id="group">
-  <div class="in">
-    <div class="k">The group</div>
-    <h2>6 in the house, 3 collaborators online, and 24 observers</h2>
-    <p class="lead">From many countries: builders of knowledge, community and longevity tools, researchers in AI and web3, a philosopher of the commons, an architect, and a writer and coach.</p>
-    <div class="groups" id="groups"></div>
   </div>
 </section>
 
@@ -503,7 +507,7 @@ const groups = [
     ['Andrej Berlin','Stayed in the house · host','Sanctuary','Designed the container, the schedule and the house tools.'] ]}
 ];
 const pics = {'Michel Bauwens':'michel-bauwens.jpg','Darren Zal':'darren-zal.svg','Alex':'alex.svg','Justina Švitraitė':'justina-svitraite.svg','Jeff Emmett':'jeff-emmet.svg','Manvi Singh':'manvi-singh.svg','Tisza':'tisza.svg','Daniel Do':'daniel-do.svg','Anna Zhu':'anna-zhu.jpg','Oss':'oss.svg','Joe Lightfoot':'joe-lightfoot.jpg','Anastasia':'anastasia.jpg','Kyle MacLean Smith':'kyle-maclean-smith.svg','Andrej Berlin':'andrej-berlin.jpg'};
-document.getElementById('groups').innerHTML = groups.map(g => `<div><p class="gq">${esc(g.q)}</p><div class="cards">${g.people.map(([n,t,p,d]) => `<div class="card"><div class="who">${pics[n] ? `<img class="pic" src="people/${pics[n]}" alt="" loading="lazy">` : ''}<div><span class="nm">${esc(n)}</span><span class="tag">${esc(t)}</span></div></div><div class="pj">${esc(p)}</div><p>${esc(d)}</p></div>`).join('')}</div></div>`).join('');
+document.getElementById('groups').innerHTML = `<ul class="faces">${groups.flatMap(g => g.people).map(([n]) => `<li>${pics[n] ? `<img src="people/${pics[n]}" alt="" loading="lazy">` : ''}<span>${esc(n)}</span></li>`).join('')}</ul>`;
 
 const days = [
   ['11 Dec','Friday · Observe',[['Civilizational transition with Michel Bauwens, seminar I','']]],
