@@ -199,16 +199,23 @@ nav a{flex:none;text-decoration:none;font-size:14px;color:var(--soft)}nav a:hove
 .tl{margin-top:56px}
 .tl h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:26px}
 .tlnote{font-size:14px;color:var(--muted);margin-top:6px}
-#timeline{list-style:none;margin-top:18px;border-left:2px solid var(--line);padding-left:0}
-#timeline li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:10px 0 10px 20px;position:relative}
-#timeline li::before{content:"";position:absolute;left:-6px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--olive)}
-#timeline li.wkstart{margin-top:14px}
-#timeline .dt{font-weight:600;font-size:14.5px;color:var(--ink)}
-#timeline .dt small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
-#timeline .ev{display:flex;flex-wrap:wrap;gap:6px}
-#timeline .ev span{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--soft)}
-#timeline .ev span.t{border-color:var(--clay);color:var(--clay)}
-@media (max-width:620px){#timeline li{grid-template-columns:1fr;gap:6px}}
+#timeline{list-style:none;margin-top:28px;display:flex;position:relative;padding:34px 0 0}
+#timeline::before{content:"";position:absolute;left:0;right:0;top:60px;height:2px;background:var(--line)}
+#timeline li{flex:1 1 0;min-width:0;position:relative;text-align:center;cursor:default;outline:none}
+#timeline .ph{position:absolute;top:-34px;left:50%;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);font-weight:600;white-space:nowrap}
+#timeline .dot{display:block;width:14px;height:14px;margin:20px auto 10px;border-radius:50%;background:var(--card);border:2px solid var(--olive);position:relative;z-index:1;transition:transform .15s}
+#timeline li.aud .dot{background:var(--clay);border-color:var(--clay)}
+#timeline li:hover .dot,#timeline li:focus .dot{transform:scale(1.35)}
+#timeline .dt{font-weight:600;font-size:14px;color:var(--ink);line-height:1.2}
+#timeline .dt small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+#timeline .ev{display:none;position:absolute;top:86px;left:50%;transform:translateX(-50%);z-index:5;width:240px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+#timeline li.l .ev{left:0;transform:none}#timeline li.r .ev{left:auto;right:0;transform:none}
+#timeline li:hover .ev,#timeline li:focus .ev{display:block}
+#timeline .ev b{display:block;font-size:13px;color:var(--ink);margin-bottom:6px}
+#timeline .ev span{display:block;font-size:13.5px;line-height:1.35;color:var(--soft);padding:3px 0}
+#timeline .ev span.t{color:var(--clay)}
+.tl{padding-bottom:10px}
+@media (max-width:620px){#timeline .dt small{display:none}#timeline .dt{font-size:12px}#timeline .ph{font-size:10px}}
 /* conditions */
 .conds5{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:34px}
 .conds5{align-items:start}
@@ -318,8 +325,8 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
       </div>
     </div>
     <div class="tl">
-      <h3>The two weeks, day by day</h3>
-      <p class="tlnote">From the house calendar. Marked in colour: where the work met an audience.</p>
+      <h3>The two weeks, day by day <small style="font-family:Inter,sans-serif;font-size:14px;color:var(--muted)">December 2026</small></h3>
+      <p class="tlnote">From the house calendar. Hover over or tap a day to see what happened. Filled dots: days where the work met an audience.</p>
       <ol id="timeline"></ol>
     </div>
   </div>
@@ -515,7 +522,11 @@ const days = [
   ['24 Dec','Thursday',[['Closing salon with presentations','t']]],
   ['25 Dec','Friday',[['Feedback session',''],['Christmas dinner','']]]
 ];
-document.getElementById('timeline').innerHTML = days.map(([d,w,evs]) => `<li class="${/·/.test(w) && d!=='11 Dec' ? 'wkstart' : ''}"><div class="dt">${esc(d)}<small>${esc(w)}</small></div><div class="ev">${evs.map(([t,c]) => `<span class="${c}">${esc(t)}</span>`).join('')}</div></li>`).join('');
+document.getElementById('timeline').innerHTML = days.map(([d,w,evs],i) => {
+  const [wd,ph] = w.split(' · ');
+  const cls = [evs.some(e => e[1]==='t') ? 'aud' : '', i<3 ? 'l' : '', i>days.length-4 ? 'r' : ''].join(' ');
+  return `<li class="${cls}" tabindex="0" aria-label="${esc(d)}: ${esc(evs.map(e=>e[0]).join('; '))}">${ph ? `<span class="ph">${esc(ph)}</span>` : ''}<span class="dot"></span><div class="dt">${esc(d.split(' ')[0])}<small>${esc(wd.slice(0,3))}</small></div><div class="ev"><b>${esc(wd)}, ${esc(d)}</b>${evs.map(([t,c]) => `<span class="${c}">${esc(t)}</span>`).join('')}</div></li>`;
+}).join('');
 
 const weeks = [
   { h: 'Observe', d: '10–14 December', items: [
