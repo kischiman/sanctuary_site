@@ -517,7 +517,7 @@ const groups = [
     ['Andrej Berlin','Stayed in the house · host','Sanctuary','Designed the container, the schedule and the house tools.'],
     ['Mischa','','',''] ]}
 ];
-const pics = {'Michel Bauwens':'michel-bauwens.jpg','Darren Zal':'darren-zal.svg','Alex':'alex.svg','Justina Švitraitė':'justina-svitraite.svg','Jeff Emmett':'jeff-emmet.svg','Manvi Singh':'manvi-singh.svg','Tisza':'tisza.svg','Daniel Do':'daniel-do.svg','Anna Zhu':'anna-zhu.jpg','Oss':'oss.svg','Mischa':'mischa.svg','Joe Lightfoot':'joe-lightfoot.jpg','Anastasia':'anastasia.jpg','Kyle MacLean Smith':'kyle-maclean-smith.svg','Andrej Berlin':'andrej-berlin.jpg'};
+const pics = {'Michel Bauwens':'michel-bauwens.jpg','Darren Zal':'darren-zal.jpg','Alex':'alex.svg','Justina Švitraitė':'justina-svitraite.svg','Jeff Emmett':'jeff-emmet.svg','Manvi Singh':'manvi-singh.svg','Tisza':'tisza.svg','Daniel Do':'daniel-do.svg','Anna Zhu':'anna-zhu.jpg','Oss':'oss.svg','Mischa':'mischa.svg','Joe Lightfoot':'joe-lightfoot.jpg','Anastasia':'anastasia.jpg','Kyle MacLean Smith':'kyle-maclean-smith.svg','Andrej Berlin':'andrej-berlin.jpg'};
 document.getElementById('groups').innerHTML = `<ul class="faces">${groups.flatMap(g => g.people).map(([n]) => `<li>${pics[n] ? `<img src="people/${pics[n]}" alt="" loading="lazy">` : ''}<span>${esc(n)}</span></li>`).join('')}</ul>`;
 
 const days = [
