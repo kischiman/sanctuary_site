@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanctuary Health App: usability test report</title>
+<meta name="description" content="Usability test report for the Longevity Foundation's personal health app, built at Sanctuary Chiang Mai 2026 on Oss's ptd-substrate: goals, results, method and observed findings per feature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --paper:light-dark(#f3efe6,#1a1915);--paper2:light-dark(#ece6d8,#211f19);--card:light-dark(#fff,#211f19);
+  --ink:light-dark(#1c1a16,#ece7da);--soft:light-dark(#46412f,#c7c0ad);--muted:light-dark(#7c735f,#9a927d);--line:light-dark(#cfc7b5,#38352b);
+  --deepest:light-dark(#2f3426,#141710);--clay:light-dark(#b0492f,#d4795a);--ondark:#e9e2d0;--mutedark:#aaa68f}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,64px);font-weight:300;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,38px);margin-top:64px}
+h3{font-size:23px;line-height:1.2;margin-top:44px}
+a{color:inherit}a:hover{color:var(--clay)}
+.in{max-width:820px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+header{padding:28px 0 8px}
+.back{font-size:14px;color:var(--soft);text-decoration:none}
+.top{padding:44px 0 8px}
+.k{font-size:13px;font-weight:600;color:var(--clay);margin-bottom:14px}
+.byline{font-size:14px;color:var(--muted);margin-top:18px}
+main{padding-bottom:80px}
+p,ol,ul,table{margin-top:14px}
+ol,ul{padding-left:1.3em}li+li{margin-top:6px}
+.label{font-weight:600;margin-top:22px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:13px;color:var(--soft);background:var(--paper2)}
+td.n,th.n{width:90px;text-align:center;font-family:Fraunces,Georgia,serif;font-size:18px}
+th.n{font-family:Inter,sans-serif;font-size:13px}
+.note{background:var(--paper2);border-left:3px solid var(--clay);padding:12px 16px;border-radius:0 6px 6px 0}
+footer{background:var(--deepest);color:var(--ondark);padding:48px 0 40px}
+footer .meta{font-size:13px;color:var(--mutedark)}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="back" href="/chiangmai/report/#projects">← Sanctuary Chiang Mai report</a></div></header>
+
+<main class="in">
+<div class="top">
+  <p class="k">Longevity Foundation · Sanctuary Chiang Mai 2026</p>
+  <h1>Sanctuary Health App: usability test report</h1>
+  <p class="byline">1 January 2027 · Andrej Berlin</p>
+</div>
+
+<h2>Introduction</h2>
+<p>The Sanctuary Health App is a personal longevity tracker for residents of the Sanctuary residency. Residents check in each morning and evening on sleep, physical capacity and social energy, and see those ratings beside their own wearable data, experiments and lab results. Its purpose is to help each resident read their own patterns against their own baseline, with no composite health score, and with every value traceable to where it came from.</p>
+
+<h2>Goal of the testing</h2>
+<p>The test asked how Oss’s open-source infrastructure, <a href="https://github.com/osszhaoke/ptd-substrate">ptd-substrate</a> (Personal Trusted Data Substrate), can be used in a longevity tracker that people open every day. Three questions:</p>
+<ol>
+  <li><b>Understanding:</b> does the substrate’s white-box approach (sources shown, estimates labelled, missing data visible) help a first-time user understand their data, or overwhelm them?</li>
+  <li><b>Fit:</b> which of its parts carry over to a daily app as they are, and which need a different surface?</li>
+  <li><b>Gaps:</b> what does a tracker need that the substrate doesn’t provide yet?</li>
+</ol>
+<p>ptd-substrate is licensed Apache-2.0, so its code can be reused with attribution. The earlier PTDS-Rust repo has no licence, so the app took only ideas from it.</p>
+
+<h2>Results</h2>
+<p>Three results came out of designing, using and testing the app:</p>
+<ol>
+  <li><b>Everyone can build their own apps.</b> Any application should be modifiable to match each user’s requirements and interface preferences.</li>
+  <li><b>App fatigue.</b> People don’t want to use more apps, so a new one has to be fundamentally different. Making an app part of a community experience is an easy way to bring people into it.</li>
+  <li><b>Community.</b> People should be able to find support from each other and get in touch. Agents can help make those connections.</li>
+</ol>
+
+<h2>Testing method</h2>
+<p>The app went through three stages: designed from written scenarios, used in everyday life, then tested with others in a collaborative session.</p>
+<ol>
+  <li><b>Designed.</b> Three scenario briefs written together (Sleep, Physical health and capacity, Social interaction) set the user stories, the check-in questions, the 7-day observation window and the honesty rules taken from ptd-substrate.</li>
+  <li><b>Used in everyday life.</b> We used the app daily since its first build on 19 December 2026, with a Garmin watch.</li>
+  <li><b>Tested in a collaborative session.</b> At the UX Testing Salon on 23 December 2026, Anna, Jorge and Oss used the app and reviewed it with the room.</li>
+</ol>
+<p class="note"><b>Iterations since the test.</b> The current version of the app has already been through several iterations since then, so it differs from the one observed here.</p>
+<p><b>Severity</b> uses Jakob Nielsen’s scale, judged on frequency, impact and persistence:</p>
+<table>
+  <tr><th class="n">Rating</th><th>Meaning</th></tr>
+  <tr><td class="n">0</td><td>Not a usability problem</td></tr>
+  <tr><td class="n">1</td><td>Cosmetic: fix only if time allows</td></tr>
+  <tr><td class="n">2</td><td>Minor: low priority</td></tr>
+  <tr><td class="n">3</td><td>Major: important to fix, high priority</td></tr>
+  <tr><td class="n">4</td><td>Catastrophe: fix before release</td></tr>
+</table>
+<p>The ratings below are provisional: one evaluator gave them from the transcript, and NN/g advises averaging about three independent raters. What works well is reported too, marked <b>Works well</b>.</p>
+
+<h2>Feature breakdown</h2>
+<p class="label">Main user journeys</p>
+<ol>
+  <li><b>Morning check-in:</b> rate sleep, physical capacity and social energy in under a minute, with last night’s watch readings beside the ratings.</li>
+  <li><b>Evening check-in:</b> rate the day against the morning’s answers, and tag the day’s social interactions.</li>
+  <li><b>Weekly review:</b> see what followed what across sleep, physical and social, against your own baseline.</li>
+  <li><b>Experiment:</b> start an experiment, such as a peptide, and compare the days before and during it.</li>
+  <li><b>Ask:</b> ask the assistant about your own data, and apply a suggested change with one tap.</li>
+  <li><b>Share:</b> share 14-day averages with chosen residents, never days or notes.</li>
+</ol>
+<p>Each feature below gives what was observed, with a severity for each problem, and what worked well.</p>
+
+<h3>1. Daily check-ins and Today</h3>
+<p>The check-in is the app’s core habit: every other screen reads from it. Today shows the check-in that’s due, the day’s plan and the experiments due.</p>
+<table>
+  <tr><th>Finding</th><th class="n">Severity</th></tr>
+  <tr><td>The morning check-in shared the first screen with the greeting and the HRV number, and Anna’s questions went to the number</td><td class="n">3</td></tr>
+  <tr><td>The evening check-in buttons were “really tiny”; Anna said she could have missed them</td><td class="n">3</td></tr>
+  <tr><td>The greeting said “Good morning” in the evening, because the app used the server’s timezone</td><td class="n">2</td></tr>
+  <tr><td>“Today’s plan: gentle recovery walk. Who told me this?” The plan didn’t say where its items came from</td><td class="n">2</td></tr>
+</table>
+
+<h3>2. Body: watch signals against your own baseline</h3>
+<p>Body shows the watch’s overnight and daily numbers (HRV, resting heart rate, sleep, bed and wake times, steps), each compared with your own 7-day average.</p>
+<table>
+  <tr><th>Finding</th><th class="n">Severity</th></tr>
+  <tr><td>“HRV is 37 ms. What? I don’t know what that means.” Nothing said what HRV is or that it came from a watch</td><td class="n">3</td></tr>
+  <tr><td>Body was a fixed template; Ke wanted to add his own measures, such as nutrition</td><td class="n">2</td></tr>
+</table>
+<p><b>Works well:</b> Ke liked that HRV and resting heart rate sit together with sleep.</p>
+
+<h3>3. Weekly review (Trends)</h3>
+<p>The Week view draws Sleep, Physical and Social as three lanes on one 7-day axis, with a short written summary and reflection prompts. Tapping a day shows what followed it.</p>
+<table>
+  <tr><th>Finding</th><th class="n">Severity</th></tr>
+  <tr><td>Too much at once: “a lot of information that I don’t need”; Mau called Trends “quite polluted”</td><td class="n">3</td></tr>
+  <tr><td>The marks in the lanes (black dot, red square, traces) had no key; both Anna and Ke asked what they meant</td><td class="n">3</td></tr>
+  <tr><td>The list of missed check-ins read as blame: “Is this supposed to tell me that I did a bad job?”</td><td class="n">2</td></tr>
+  <tr><td>Labels taken straight from the briefs confused: “What is my morning willingness? It sounds kind of weird.”</td><td class="n">2</td></tr>
+  <tr><td>Ke couldn’t tell how Week, Charts, Calendar and Labs relate</td><td class="n">2</td></tr>
+  <tr><td>Ke couldn’t see how steps and intensity connect to sleep</td><td class="n">2</td></tr>
+  <tr><td>Anna couldn’t tell where tags and groups are set</td><td class="n">1</td></tr>
+</table>
+<p><b>Works well:</b> Ke called the user experience good.</p>
+
+<h3>4. Experiments and Labs</h3>
+<p>An experiment is a change you try for a set time, such as a peptide or a bedtime habit. The app compares HRV, resting heart rate, sleep and how recovered you felt before and during it. Labs holds uploaded blood test reports, with a dated trend per marker.</p>
+<table>
+  <tr><th>Finding</th><th class="n">Severity</th></tr>
+  <tr><td>The experiment name was required but not marked, and saving without it raised a browser pop-up (Mau)</td><td class="n">2</td></tr>
+  <tr><td>Anna couldn’t tell whether lab markers were daily data or one-off: “Is this a daily thing?”</td><td class="n">2</td></tr>
+</table>
+
+<h3>5. Assistant, Vault and Community</h3>
+<p>The Assistant answers questions from your own data and the Vault, and proposes changes you apply with one tap. The Vault holds notes, voice notes, transcripts, PDFs and research links, searched for every question. Community shares cohort cards with people you choose: 14-day averages only, never days, notes or lab results.</p>
+<table>
+  <tr><th>Finding</th><th class="n">Severity</th></tr>
+  <tr><td>“Am I supposed to compete based on how good my stats are?” Community didn’t say what the cards are for</td><td class="n">3</td></tr>
+  <tr><td>Anna couldn’t tell nudges from check-ins</td><td class="n">1</td></tr>
+</table>
+<p><b>Works well:</b> the Assistant and the Vault were the two features Anna liked unprompted. Asked “I slept badly for six months, what can I do?”, she called the answer “cool”, and said adding studies to the Vault was “also cool”.</p>
+
+<h3>6. Privacy and data provenance</h3>
+<p>This is where ptd-substrate fits. Each person’s data stays in one file on the computer that runs their copy. Every record keeps where it came from, and every AI request logs which records it used.</p>
+<table>
+  <tr><th>Finding</th><th class="n">Severity</th></tr>
+  <tr><td>“Where is this coming from? Who told me this?” Anna asked it of the plan, the morning ratings and the lab results. The sources are stored, but only the day panel shows them</td><td class="n">3</td></tr>
+</table>
+<p class="label">What the app uses from the substrate</p>
+<table>
+  <tr><th>Substrate part</th><th>In the app</th></tr>
+  <tr><td>Provenance on every record</td><td>Source and source reference on every row</td></tr>
+  <tr><td>Review before saving an import</td><td>Files are previewed and confirmed before anything is stored</td></tr>
+  <tr><td>Audit trail</td><td>An AI access log: purpose and record ids for every request, readable in the app</td></tr>
+  <tr><td>White-box labels</td><td>Sources in the day panel, estimates labelled in places; no badge on each value yet</td></tr>
+  <tr><td>Data exchange</td><td>Export in the PTDS CSV format (steps and sleep); no import from PTDS yet</td></tr>
+  <tr><td>Encryption at rest</td><td>Not yet: relies on the computer’s disk encryption</td></tr>
+  <tr><td>Scoped, time-limited grants per connector</td><td>Not yet</td></tr>
+  <tr><td>Device connectors (Oura, WHOOP, Eight Sleep)</td><td>Not yet: only Garmin syncs</td></tr>
+</table>
+
+<h2>Sources</h2>
+<ul>
+  <li>Scenario Briefs (Notion): user stories and honesty rules</li>
+  <li>UX Testing Salon transcript, 23 December 2026 (Gemini notes)</li>
+  <li><a href="https://github.com/osszhaoke/ptd-substrate">ptd-substrate</a> on GitHub: description and Apache-2.0 licence</li>
+  <li><a href="https://www.nngroup.com/articles/actionable-usability-findings/">Making Usability Findings Actionable</a>, Nielsen Norman Group: specific findings, grouped and ranked, with positive findings</li>
+  <li><a href="https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/">Severity Ratings for Usability Problems</a>, Jakob Nielsen: the 0–4 scale</li>
+  <li>The app’s change log, for the current state of each feature</li>
+</ul>
+</main>
+
+<footer><div class="in"><p class="meta">Sanctuary · Chiang Mai · December 2026 · Longevity Foundation · thesanctuary.to</p></div></footer>
+</body>
+</html>
