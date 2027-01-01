@@ -294,7 +294,7 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
 </header>
 
 <nav aria-label="Sections"><div class="in">
-  <a href="#group">The group</a><a href="#thesis">Our thesis</a><a href="#anchor">Michel Bauwens</a><a href="#programme">The two weeks</a><a href="#conditions">Conditions</a><a href="#projects">Projects</a><a href="#learned">What we learned</a>
+  <a href="#group">The group</a><a href="#thesis">Our thesis</a><a href="#anchor">Michel Bauwens</a><a href="#programme">The two weeks</a><a href="#conditions">Conditions</a><a href="#projects">Projects</a>
 </div></nav>
 
 <section id="group">
@@ -482,30 +482,6 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
   </div>
 </section>
 
-<section id="learned" class="alt">
-  <div class="in">
-    <div class="k">What we learned</div>
-    <h2>Opportunities for improvement</h2>
-    <p class="lead">People felt accepted for who they are, found synchronicity after about a week and felt motivated to extend their stay. But the first week was intense, the second felt more like a holiday, and the first presentation lacked clarity on what sets Sanctuary apart from ordinary co-living. In the closing call we discussed opportunities for improvement.</p>
-    <details class="area improve"><summary><h3>Opportunities for improvement</h3><span class="cnt" id="impcount"></span></summary><div class="body"><p class="impnote">From the closing call on 25 December, where seven people spoke, and the retrospective on 31 December.</p><ol class="imp" id="bars"></ol></div></details>
-    <div class="two">
-      <div class="card"><h3>What worked</h3><ul>
-        <li>People felt accepted, focused on what they love, and bonded across nations.</li>
-        <li>Michel's seminars on civilizational transition opened the residency.</li>
-        <li>Living with our own tools: at the 4seas presentation, people responded most to how we use AI.</li>
-        <li>Morning check-ins, timeline planning, goals with deadlines, and needs and offers, once we started them in week two.</li>
-        <li>The place itself: nature, temples and a food forest.</li>
-      </ul></div>
-      <div class="card"><h3>What didn't</h3><ul>
-        <li>Letting the group organize the foundations (i.e., food, internet, and cleanliness in the house).</li>
-        <li>Too many activities and an uneven rhythm, with little protected deep work.</li>
-        <li>The host presenting the group's work, where the residents should have presented their own.</li>
-      </ul></div>
-    </div>
-  </div>
-</section>
-
-
 <figure class="closer"><img src="house-night.jpg" alt="The house at Mountain View at night, its windows glowing red through the trees" loading="lazy"></figure>
 
 <footer>
@@ -583,26 +559,6 @@ const areas = [
   ['Knowledge commons',['Mentorships and educators','N=1 experimentation','Digital and physical product design','Coordination infrastructure'],'Michel as the intellectual anchor. The Longevity Foundation for N=1 experiments, the house app for coordination, and Darren\'s knowledge base so the next edition builds on this one.']
 ];
 document.getElementById('conds5').innerHTML = areas.map(([h,items,cm]) => `<details class="area"><summary><h3>${esc(h)}</h3></summary><div class="body"><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul><p class="cm">${esc(cm)}</p></div></details>`).join('');
-
-const fb = [
-  ['A clear vision and direction','What Sanctuary is for, in values and as a business. Expectations split between a relaxed hangout and building shared things for Sanctuary, and several people were unsure where the work was heading.','Retrospective'],
-  ['House rules and operations set before arrival','A short guide for arrivals: how to get there, quiet hours from 23:00, the longevity basics. A rota for cleaning and dishes, so the work does not fall to a few people who then burn out.','Closing call and retrospective'],
-  ['Health basics need more structure','Food, sleep, exercise and the space need fixed routines. Sleep came up as the overarching theme.','4 of 7 in the closing call'],
-  ['A lighter programme with a steady rhythm','Fewer activities, opt-in choices and protected deep work.','4 of 7 in the closing call'],
-  ['Keep the opening frame alive','Michel\'s seminars gave the group a shared big picture, which faded once he left. Set the topic together at the start, return to it during the stay, and close the cycle at the end.','Retrospective'],
-  ['A message people outside the circle feel','An emotional message, tied to people\'s current needs, open to AI beginners. Fit what we say on the website to what actually happens.','3 of 7 in the closing call, and the retrospective'],
-  ['Continuity for knowledge, relationships and projects','Each edition should build on the last. Know which projects stick and give them help to reach the next stage, so they do not stop the day after.','3 of 7 in the closing call, and the retrospective'],
-  ['A clearer way to contribute, and clear ownership','Several people wanted to give more and did not know how. Work done for Sanctuary and for one\'s own project blurred: agree up front how ownership and credit work.','3 of 7 in the closing call, and the retrospective'],
-  ['Curation through the alumni network','The same group from start to end, since short visits disrupted trust. Build on the alumni: people can recommend others, and a few alumni vouch for someone before they are accepted.','2 of 7 in the closing call, and the retrospective'],
-  ['More visible, practical output','More people who get things done, and a clear answer when visitors ask what was made.','2 of 7 in the closing call, and the retrospective'],
-  ['A permanent base','A place that stays open between residencies, with people living there who carry the spirit on. Online calls do not hold the group together, and moving from place to place makes it harder.','Retrospective'],
-  ['Location choice needs more care','The burning season was a problem. Research which hubs fit best.','2 of 7 in the closing call'],
-  ['Deeper local ties','How can Sanctuary contribute to Chiang Mai? Stay connected with local people and places.','1 of 7 in the closing call, and the retrospective'],
-  ['Privacy and AI, decided together','We use AI and advocate privacy. Write down how they fit, ask consent for what leaves the house, and move towards our own infrastructure and open-source models.','1 of 7 in the closing call, and the retrospective']
-];
-document.getElementById('bars').innerHTML = fb.map(([l,s,src]) => `<li><b>${esc(l)}</b><p>${esc(s)}</p><small>${esc(src)}</small></li>`).join('');
-document.getElementById('impcount').textContent = fb.length + ' points';
-
 
 }
 </script>
