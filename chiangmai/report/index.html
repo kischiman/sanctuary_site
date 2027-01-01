@@ -181,8 +181,8 @@ nav a{flex:none;text-decoration:none;font-size:14px;color:var(--soft)}nav a:hove
 .triplist p{font-size:14px;color:var(--soft);line-height:1.45}
 
 .steps4{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px;max-width:none}
-.steps4 li{counter-increment:st;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:15px;color:var(--soft);line-height:1.45}
-.steps4 li::before{content:counter(st);display:block;font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1;color:var(--clay);margin-bottom:8px}
+.steps4>li{counter-increment:st;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:15px;color:var(--soft);line-height:1.45}
+.steps4>li::before{content:counter(st);display:block;font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1;color:var(--clay);margin-bottom:8px}
 .steps4 b{color:var(--ink);font-weight:600}
 @media (max-width:860px){.steps4{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.steps4{grid-template-columns:1fr}}
@@ -253,6 +253,12 @@ nav a{flex:none;text-decoration:none;font-size:14px;color:var(--soft)}nav a:hove
 .askfab{text-decoration:none;position:fixed;right:20px;bottom:20px;z-index:50;background:var(--deep);color:var(--ondark);border:0;border-radius:999px;padding:12px 18px;font:500 14px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .askfab:hover{background:var(--clay)}
 @media print{.askfab{display:none}}
+.pillars{list-style:none;counter-reset:pl;display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;padding:0}
+.pillars li{counter-increment:pl;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--ondark)}
+.pillars li::before{content:counter(pl);color:var(--claysoft);margin-right:8px}
+.steps4 p{margin-top:6px}.steps4 .lbl{margin-top:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.steps4 ul{list-style:none;padding:0;margin-top:6px}.steps4 ul li{font-size:14px;color:var(--ink);padding:6px 0;border-top:1px solid var(--line)}
+.steps4 ul li span{display:block;font-size:12.5px;color:var(--muted)}
 /* conditions */
 .conds5{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:34px}
 .conds5{align-items:start}
@@ -311,25 +317,8 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
 <section id="thesis" class="dark thesis">
   <div class="in">
     <div class="k">Our thesis</div>
-    <blockquote>Ideas of civilizational transition spread at scale when people <em>internalise them with expert mentorship</em>, <em>apply them to tangible projects</em>, <em>retain an embodied representation of what they learn</em>, and are able to <em>pass it on in lived experiences</em>. Our projects form a stack that addresses each:</blockquote>
-    <div class="map">
-      <div class="col"><div class="n">1</div><h3>High-agency participants</h3>
-        <p class="what">Residents need to be self-directed and show curiosity for locally relevant topics. Sanctuary's onboarding and curation mechanism filters a cohort with the best fit.</p>
-        <div class="lbl">From the residency</div>
-        <ul><li>Magic Academy<span>Anna · the path to high agency</span></li><li>Accelerated learning<span>Alex · concepts anchored in physical words</span></li><li>Longevity Foundation<span>A longevity second brain for each resident</span></li></ul></div>
-      <div class="col"><div class="n">2</div><h3>Safe containers</h3>
-        <p class="what">Salons, flash talks and peer-feedback sessions create trusted places where ideas surface, get tested and rapidly improve.</p>
-        <div class="lbl">From the residency</div>
-        <ul><li>Seminars and lectures<span>Michel · on the way to a neo-university</span></li><li>Magnetic hubs and flash talks<span>Anastasia · which places draw the right people</span></li><li>Co-created community architecture<span>Tisza</span></li></ul></div>
-      <div class="col"><div class="n">3</div><h3>Private knowledge base</h3>
-        <p class="what">Session synthesis, the Rebuild Lab and the living archive turn conversations and transcripts into knowledge that builds concrete claims.</p>
-        <div class="lbl">From the residency</div>
-        <ul><li>Living archive<span>Darren · every claim traced to its source</span></li><li>Rebuild Lab<span>Anastasia · a game that revives dead projects</span></li><li>Federation of wikis and small language models<span>Michel</span></li><li>Web3 case study review<span>Justina</span></li></ul></div>
-      <div class="col"><div class="n">4</div><h3>Spreading the knowledge</h3>
-        <p class="what">Visual hooks and storytelling on existing social networks attract attention. In person, performance arts do the same: tarot, magic, dance, poi, fashion and music draw people in to spark curiosity and conversations.</p>
-        <div class="lbl">From the residency</div>
-        <ul><li>The house app<span>Run by the residents, for the residents</span></li><li>Magic show<span>Andrej · 19 December</span></li><li>DJ sets<span>Anna · 19 December</span></li></ul></div>
-    </div>
+    <blockquote>Ideas of civilizational transition spread at scale when people <em>internalise them with expert mentorship</em>, <em>apply them to tangible projects</em>, <em>retain an embodied representation of what they learn</em>, and are able to <em>pass it on in lived experiences</em>. Our projects form a stack of four pillars that addresses each:</blockquote>
+    <ol class="pillars"><li>High-agency participants</li><li>Safe containers</li><li>Private knowledge base</li><li>Spreading the knowledge</li></ol>
   </div>
   <div class="in showed">
     <div class="k">What the two weeks showed</div>
@@ -405,12 +394,12 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
   <div class="in">
     <div class="k">How it works</div>
     <h2>Practical methods for spreading concepts about civilizational transition</h2>
-    <p class="lead">Spreading ideas of civilizational transition takes more than one method. It works in four steps, and we built a tool for each:</p>
+    <p class="lead">Spreading ideas of civilizational transition takes more than one method. It rests on the four pillars of our thesis, and we built tools for each:</p>
     <ol class="steps4">
-      <li><b>High-agency participants.</b> Start with high-agency individuals and a longevity foundation.</li>
-      <li><b>Safe containers.</b> Run the house and its events so there is time and space for constructive discourse.</li>
-      <li><b>Private knowledge base.</b> Capture what is learned and structure it into insights people can apply.</li>
-      <li><b>Spreading the knowledge.</b> Turn that knowledge into content people want to watch, through storytelling and visual appeal.</li>
+      <li><b>High-agency participants</b><p>Residents need to be self-directed and show curiosity for locally relevant topics. Sanctuary's onboarding and curation mechanism filters a cohort with the best fit, and a longevity foundation keeps them at their best.</p><div class="lbl">From the residency</div><ul><li>Magic Academy<span>Anna · the path to high agency</span></li><li>Accelerated learning<span>Alex · concepts anchored in physical words</span></li><li>Longevity Foundation<span>A longevity second brain for each resident</span></li></ul></li>
+      <li><b>Safe containers</b><p>Salons, flash talks and peer-feedback sessions create trusted places where ideas surface, get tested and rapidly improve. The house and its events leave time and space for constructive discourse.</p><div class="lbl">From the residency</div><ul><li>Seminars and lectures<span>Michel · on the way to a neo-university</span></li><li>Magnetic hubs and flash talks<span>Anastasia · which places draw the right people</span></li><li>Co-created community architecture<span>Tisza</span></li></ul></li>
+      <li><b>Private knowledge base</b><p>Session synthesis, the Rebuild Lab and the living archive turn conversations and transcripts into knowledge that builds concrete claims people can apply.</p><div class="lbl">From the residency</div><ul><li>Living archive<span>Darren · every claim traced to its source</span></li><li>Rebuild Lab<span>Anastasia · a game that revives dead projects</span></li><li>Federation of wikis and small language models<span>Michel</span></li><li>Web3 case study review<span>Justina</span></li></ul></li>
+      <li><b>Spreading the knowledge</b><p>Unconventional storytelling and sharing embodied knowledge in person are intriguing and draw attention. Compared to traditional marketing or advertising, we focus on sparking curiosity and conversation through experiences and expression.</p><div class="lbl">From the residency</div><ul><li>The house app<span>Run by the residents, for the residents</span></li><li>Magic show<span>Andrej · 19 December</span></li><li>DJ sets<span>Anna · 19 December</span></li></ul></li>
     </ol>
 
     <div class="feature">
