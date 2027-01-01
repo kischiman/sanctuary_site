@@ -299,7 +299,7 @@ footer .meta{font-size:13px;color:var(--mutedark);margin-top:30px}
 <section id="group">
   <div class="in">
     <div class="k">The group</div>
-    <h2>7 residents, 3 collaborators online, and 24 observers</h2>
+    <h2>6 residents, 6 ad-hoc contributors, and 20 online observers</h2>
     <p class="lead">From 10 to 25 December 2026, we lived like a modern monastery: a small, hand-picked group under one roof at Mountain View, with a shared rule of life, daily rhythms and one question to work on. We created a place where high-agency people build, recover and make meaningful work together. Rooted in a local ecosystem and held by a clear structure. We didn’t come to imagine a better future. We came to start building it, and bring out quiet ideas to grow into civilizational change.</p>
     <div class="groups" id="groups"></div>
   </div>
@@ -511,9 +511,10 @@ const groups = [
     ['Anastasia','Stayed in the house','Rebuild Lab','A role-playing game in which players study dead projects and revive what was worth keeping.'],
     ['Kyle MacLean Smith','Online','Founder support agents','AI agents that help founders in high-failure programmes do better work in less time.'] ]},
   { q: 'Holding the container', people: [
-    ['Andrej Berlin','Stayed in the house · host','Sanctuary','Designed the container, the schedule and the house tools.'] ]}
+    ['Andrej Berlin','Stayed in the house · host','Sanctuary','Designed the container, the schedule and the house tools.'],
+    ['Mischa','','',''] ]}
 ];
-const pics = {'Michel Bauwens':'michel-bauwens.jpg','Darren Zal':'darren-zal.svg','Alex':'alex.svg','Justina Švitraitė':'justina-svitraite.svg','Jeff Emmett':'jeff-emmet.svg','Manvi Singh':'manvi-singh.svg','Tisza':'tisza.svg','Daniel Do':'daniel-do.svg','Anna Zhu':'anna-zhu.jpg','Oss':'oss.svg','Joe Lightfoot':'joe-lightfoot.jpg','Anastasia':'anastasia.jpg','Kyle MacLean Smith':'kyle-maclean-smith.svg','Andrej Berlin':'andrej-berlin.jpg'};
+const pics = {'Michel Bauwens':'michel-bauwens.jpg','Darren Zal':'darren-zal.svg','Alex':'alex.svg','Justina Švitraitė':'justina-svitraite.svg','Jeff Emmett':'jeff-emmet.svg','Manvi Singh':'manvi-singh.svg','Tisza':'tisza.svg','Daniel Do':'daniel-do.svg','Anna Zhu':'anna-zhu.jpg','Oss':'oss.svg','Mischa':'mischa.svg','Joe Lightfoot':'joe-lightfoot.jpg','Anastasia':'anastasia.jpg','Kyle MacLean Smith':'kyle-maclean-smith.svg','Andrej Berlin':'andrej-berlin.jpg'};
 document.getElementById('groups').innerHTML = `<ul class="faces">${groups.flatMap(g => g.people).map(([n]) => `<li>${pics[n] ? `<img src="people/${pics[n]}" alt="" loading="lazy">` : ''}<span>${esc(n)}</span></li>`).join('')}</ul>`;
 
 const days = [
