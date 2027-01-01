@@ -554,7 +554,7 @@ const days = [
   ['19 Dec','Saturday',[['Project deep dives (salon)','t'],['Magic show',''],["Salon and party, Anna's DJ sets",'']]],
   ['20 Dec','Sunday',[['Second-brain architecture with Darren',''],['Group massage','']]],
   ['21 Dec','Monday',[['Showcase II','t'],['4seas presentation workgroup',''],['Project deep dives, part 2','t']]],
-  ['22 Dec','Tuesday · Show',[['Sanctuary presentation at 4seas','t'],['Flash talks at the 4seas co-working','t'],['Hot pot at the house','']]],
+  ['22 Dec','Tuesday · Show',[['Sanctuary presentation at Together Tuesday','t'],['Flash talks at the co-working','t'],['Hot pot at the house','']]],
   ['23 Dec','Wednesday',[['Morning hike to Wat Bam Pong',''],['Rebuild Lab: social innovation RPG','t'],['UX testing salon','']]],
   ['24 Dec','Thursday',[['Closing salon with presentations','t']]],
   ['25 Dec','Friday',[['Feedback session',''],['Christmas dinner','']]]
@@ -571,7 +571,7 @@ const weeks = [
   { h: 'Build', d: '15–21 December', items: [
     ['Morning kick-offs, deep work, daily exercise',''],['Brick house building with Natalie',''],['Longevity field trip and Dev\'s food forest',''],['Flash talks and project deep dives: five minutes to geek out','t'],['Second-brain architecture with Darren',''],['Showcase II','t'] ]},
   { h: 'Show', d: '22–25 December', items: [
-    ['Sanctuary presentation at 4seas','t'],['Flash talks at the 4seas co-working','t'],['Rebuild Lab: social innovation RPG','t'],['UX testing salon',''],['Closing salon with presentations','t'],['Feedback session and dinner at Michel\'s','']]}
+    ['Sanctuary presentation at Together Tuesday','t'],['Flash talks at the co-working','t'],['Rebuild Lab: social innovation RPG','t'],['UX testing salon',''],['Closing salon with presentations','t'],['Feedback session and dinner at Michel\'s','']]}
 ];
 document.getElementById('weeks').innerHTML = weeks.map(w => `<div class="wk"><h3>${esc(w.h)}</h3><div class="d">${esc(w.d)}</div><ul>${w.items.map(([t,c]) => `<li class="${c}">${esc(t)}</li>`).join('')}</ul></div>`).join('');
 
